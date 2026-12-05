@@ -1,0 +1,51 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signed() { return request.auth != null; }
+    function isAdmin() {
+      return signed()
+        && request.auth.token.firebase.sign_in_provider != 'anonymous'
+        && exists(/databases/$(db)/documents/admins/$(request.auth.uid));
+    }
+
+    match /users/{id} {
+      allow get: if signed();
+      allow list: if isAdmin();
+      allow create: if signed() && request.resource.data.points == 0;
+      allow update: if isAdmin() || (signed()
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['points','sessions','lastSeen','devices','multiDevice'])
+        && request.resource.data.points >= resource.data.points);
+      allow delete: if isAdmin();
+    }
+
+    match /names/{id} {
+      allow read: if signed();
+      allow create: if signed();
+      allow delete: if isAdmin();
+    }
+
+    match /words/{id} {
+      allow read: if signed();
+      allow create: if signed() && request.resource.data.keys()
+        .hasOnly(['es','en','esN','enN','type','area','forms','addedBy','addedById','createdAt']);
+      allow update, delete: if isAdmin();
+    }
+
+    match /reports/{id} {
+      allow create: if signed() && request.resource.data.keys()
+        .hasOnly(['wordId','es','en','note','by','byId','createdAt','status']);
+      allow read, update, delete: if isAdmin();
+    }
+
+    match /config/{id} {
+      allow read: if signed();
+      allow write: if isAdmin();
+    }
+
+    match /admins/{uid} {
+      allow read: if signed() && request.auth.uid == uid;
+      allow write: if false;
+    }
+  }
+}
