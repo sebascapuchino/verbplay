@@ -1,0 +1,5 @@
+#admin{position:fixed;inset:0;background:var(--bg);z-index:30;overflow:auto;display:none;padding:16px}#admin.on{display:block}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{padding:8px;border-bottom:1px solid #2f3868;text-align:left}th{color:var(--mut)}
+.tw{overflow-x:auto}
+.badge{background:var(--warn);color:#000;padding:2px 8px;border-radius:99px;font-size:.75rem;font-weight:700}

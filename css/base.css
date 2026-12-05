@@ -1,0 +1,48 @@
+:root{--bg:#0f1226;--card:#1a1f3d;--card2:#232a52;--txt:#eef1ff;--mut:#9aa3d0;--acc:#7c5cff;--acc2:#22d3ee;--ok:#22c55e;--bad:#ef4444;--warn:#f59e0b}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(circle at 20% 0,#1d2250,#0f1226 60%) fixed;color:var(--txt);min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;position:sticky;top:0;background:#0f1226cc;backdrop-filter:blur(8px);z-index:5}
+#logo{font-weight:800;font-size:1.3rem;cursor:pointer;user-select:none;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;color:transparent}
+.pill{background:var(--card2);padding:6px 12px;border-radius:99px;font-size:.85rem}
+main{max-width:960px;margin:0 auto;padding:16px}
+.screen{display:none;animation:fade .3s}.screen.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border-radius:18px;padding:20px;box-shadow:0 8px 24px #0005}
+h1,h2,h3{margin:.2em 0 .5em}
+input,select,button{font:inherit}
+input,select{width:100%;padding:12px 14px;border-radius:12px;border:2px solid #2f3868;background:#12163a;color:var(--txt);outline:none}
+input:focus,select:focus{border-color:var(--acc)}
+button{cursor:pointer;border:0;border-radius:12px;padding:12px 16px;background:var(--acc);color:#fff;font-weight:600;transition:.15s}
+button:hover{transform:translateY(-2px);filter:brightness(1.1)}
+button.sec{background:var(--card2)}button.bad{background:var(--bad)}button.ok{background:var(--ok)}
+button:disabled{opacity:.4;pointer-events:none}
+button.ghost{background:none;color:var(--mut);font-weight:400;font-size:.75rem;padding:4px 8px;opacity:.45}
+button.ghost:hover{opacity:1;transform:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.between{justify-content:space-between}.center{text-align:center;justify-content:center}
+.mut{color:var(--mut)}
+.big{font-size:2rem;text-align:center;margin:18px 0;font-weight:800}
+.msg{margin-top:8px;font-size:.9rem}.msg.e{color:var(--bad)}.msg.o{color:var(--ok)}
+.timer{font-variant-numeric:tabular-nums}
+.tag{display:inline-block;background:var(--card2);padding:2px 10px;border-radius:99px;font-size:.75rem;margin:0 4px 6px 0}
+.modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:40;padding:14px}.modal.on{display:flex}
+.modal .card{max-width:440px;width:100%;max-height:90vh;overflow:auto}
+.sug{background:#12163a;border-radius:10px;margin-top:6px;padding:6px 10px;font-size:.9rem;color:var(--mut)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--card2);padding:12px 18px;border-radius:12px;z-index:60;display:none}
+.seg{display:inline-flex;background:var(--card);border-radius:12px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{background:none;padding:8px 14px;color:var(--mut)}.seg button.on{background:var(--acc);color:#fff}
+.letters{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}
+.letters button{background:var(--card);padding:6px 0;width:34px;font-size:.85rem;border-radius:8px;text-transform:uppercase}
+.letters button.on{background:var(--acc)}.letters button:disabled{opacity:.2}
+.letters button.all{width:auto;padding:6px 12px}
+.dict{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-top:14px}
+.dc{background:var(--card);border-radius:18px;padding:18px;border-left:5px solid var(--acc);position:relative}
+.dc .es{font-size:1.7rem;font-weight:800}.dc .en{font-size:1.7rem;font-weight:800;color:var(--acc2)}.dc .ar{color:var(--mut);margin:2px 0}
+.dc u{text-decoration-color:var(--warn);text-decoration-thickness:3px;text-underline-offset:4px}
+.dc .fm{font-size:.85rem;color:var(--mut);margin-top:6px;border-top:1px solid #2f3868;padding-top:6px}
+.dc .rp{position:absolute;top:8px;right:8px;padding:2px 7px;background:none;font-size:.85rem;color:var(--mut);opacity:.25;font-weight:400}
+.dc .rp:hover,.dc:hover .rp{opacity:.9;transform:none}
+.dc small{color:var(--mut)}
+.folders{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:14px}
+.folder{background:var(--card);padding:20px;border-radius:18px;text-align:left;border:2px solid transparent}
+.folder:hover{border-color:var(--acc2)}.folder .e{font-size:2.2rem}.folder b{display:block}.folder small{color:var(--mut);font-weight:400}

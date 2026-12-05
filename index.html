@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang='es'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>VerbPlay · Practica verbos</title>
+<link rel='stylesheet' href='css/base.css'>
+<link rel='stylesheet' href='css/games.css'>
+<link rel='stylesheet' href='css/grammar.css'>
+<link rel='stylesheet' href='css/admin.css'>
+</head>
+<body>
+<header>
+<div id='logo'>🔤 VerbPlay</div>
+<div class='row'><span class='pill' id='who'></span><span class='pill' id='pts'>⭐ 0</span><button class='sec' id='btnOut' style='display:none;padding:6px 12px'>Salir</button></div>
+</header>
+<main>
+
+<section class='screen on' id='sLogin'><div class='card'>
+<h1>¡Bienvenido! 👋</h1>
+<p class='mut'>Escribe tu nombre y apellido para empezar a practicar verbos en inglés y español.</p>
+<input id='inName' placeholder='Nombre y apellido' autocomplete='off' list='dlNames' maxlength='60'>
+<datalist id='dlNames'></datalist>
+<div class='msg e' id='loginMsg'></div>
+<div class='row' style='margin-top:12px'><button id='btnStart'>Empezar a jugar</button></div>
+</div></section>
+
+<section class='screen' id='sMenu'>
+<div class='row between'><h2 id='hello'></h2>
+<div class='row'><button id='btnGrammar' class='sec'>📐 Gramática</button><button id='btnDict' class='sec'>📚 Diccionario</button><button id='btnAdd' class='ok'>➕ Agregar palabra</button></div></div>
+<div class='row' style='margin:14px 0'><span class='mut'>Practicar con:</span><select id='poolSel' style='max-width:300px'></select></div>
+<div id='modes'></div>
+</section>
+
+<section class='screen' id='sDict'>
+<div class='row between' style='margin-bottom:10px'><button class='sec' id='dictBack'>← Menú</button><h2 style='margin:0'>📚 Diccionario</h2><span class='pill' id='dictCount'></span></div>
+<div class='row' style='margin-bottom:10px'>
+<div class='seg' id='dictTabs'><button data-sc='all'>Todo</button><button data-sc='general'>📘 General</button><button data-sc='areas'>🗂 Específicos</button></div>
+<div class='seg' id='dictLang'><button data-lg='both'>ES + EN</button><button data-lg='es'>Español</button><button data-lg='en'>Inglés</button></div>
+</div>
+<input id='dictSearch' placeholder='Escribe las primeras letras (ej. d, dr, ca...)' autocomplete='off'>
+<div class='letters' id='dictLetters'></div>
+<div id='dictCrumb'></div>
+<div id='dictFolders' class='folders'></div>
+<div class='dict' id='dictList'></div>
+</section>
+
+<section class='screen' id='sGrammar'>
+<div class='row between' style='margin-bottom:10px'><button class='sec' id='gramBack'>← Menú</button><h2 style='margin:0'>📐 Gramática</h2><span></span></div>
+<div class='seg' id='gramTabs'><button data-gt='rules'>Reglas básicas</button><button data-gt='tenses'>Tiempos</button><button data-gt='be'>Verbo to be</button></div>
+<div id='gramBody'></div>
+</section>
+
+<section class='screen' id='sGame'>
+<div class='row between' style='margin-bottom:10px'><button class='sec' id='btnBack'>← Menú</button><b id='gTitle'></b><span class='pill timer' id='gInfo'></span></div>
+<div class='card' id='G'></div>
+<div class='row' style='justify-content:flex-end;margin-top:6px'><button class='ghost' id='btnErr' title='Reportar un error'>⚑ Reportar error</button></div>
+</section>
+</main>
+
+<div class='modal' id='mAdd'><div class='card'>
+<h3>Agregar palabra</h3>
+<input id='addEs' placeholder='Verbo en español (ej. correr)' autocomplete='off'><div style='height:8px'></div>
+<input id='addEn' placeholder='Verbo en inglés (ej. run)' autocomplete='off'><div style='height:8px'></div>
+<select id='addArea'></select>
+<div class='sug' id='addSug' style='display:none'></div>
+<div class='msg' id='addMsg'></div>
+<div class='row' style='margin-top:12px'><button id='addSave'>Guardar</button><button class='sec' data-close='mAdd'>Cerrar</button></div>
+</div></div>
+
+<div class='modal' id='mRep'><div class='card'>
+<h3>⚑ Reportar un error</h3>
+<p id='repWord' class='mut'></p>
+<input id='repNote' placeholder='¿Qué está mal? (ej. la traducción es incorrecta)' maxlength='200'>
+<div class='msg' id='repMsg'></div>
+<div class='row' style='margin-top:12px'><button id='repSend'>Enviar</button><button class='sec' data-close='mRep'>Cancelar</button></div>
+</div></div>
+
+<div class='modal' id='mDev'><div class='card'>
+<h3>Este nombre ya existe</h3>
+<p>Ya hay un perfil con este nombre registrado en otro dispositivo. ¿Eres tú jugando desde un dispositivo nuevo?</p>
+<div class='row'><button id='devYes'>Sí, soy yo</button><button class='sec' data-close='mDev'>No</button></div>
+</div></div>
+
+<div class='modal' id='mAdmin'><div class='card'>
+<h3>🔐 Acceso</h3>
+<input id='adEmail' type='email' placeholder='Correo'><div style='height:8px'></div>
+<input id='adPass' type='password' placeholder='Contraseña'>
+<div class='msg e' id='adMsg'></div>
+<div class='row' style='margin-top:12px'><button id='adGo'>Entrar</button><button class='sec' data-close='mAdmin'>Cancelar</button></div>
+</div></div>
+
+<div class='modal' id='mEdit'><div class='card'>
+<h3>✏️ Editar palabra</h3>
+<input id='edEs' placeholder='Español'><div style='height:8px'></div>
+<input id='edEn' placeholder='Inglés'><div style='height:8px'></div>
+<select id='edArea'></select>
+<div id='edForms' style='margin-top:10px'></div>
+<div class='msg' id='edMsg'></div>
+<div class='row' style='margin-top:12px'><button id='edSave'>Guardar</button><button class='sec' data-close='mEdit'>Cancelar</button></div>
+</div></div>
+
+<div id='admin'>
+<div class='row between' style='margin-bottom:12px'><h2>🛠 Panel de administración</h2>
+<div class='row'><button class='sec' id='adRefresh'>Actualizar</button><button class='bad' id='adOut'>Cerrar sesión admin</button></div></div>
+<div class='row' style='margin-bottom:12px'>
+<button id='tabU'>Usuarios</button><button class='sec' id='tabW'>Palabras</button><button class='sec' id='tabR'>Errores</button><button class='sec' id='tabA'>Áreas</button><button class='sec' id='tabF'>Formas</button><button class='sec' id='tabG'>Gramática</button><button class='sec' id='tabS'>Ajustes</button>
+<input id='adSearch' placeholder='Buscar...' style='max-width:200px'><button class='sec' id='adCsv'>Exportar CSV</button>
+</div>
+<div class='card tw' id='adBody'></div>
+</div>
+<div class='toast' id='toast'></div>
+
+<script type='module' src='js/main.js'></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.gh{margin:22px 0 10px;color:var(--mut);font-size:.85rem;text-transform:uppercase;letter-spacing:.08em}
+.mode{background:var(--card);border-radius:16px;padding:18px;text-align:left;border:2px solid transparent}
+.mode:hover{border-color:var(--acc)}.mode .e{font-size:2rem}.mode b{display:block;margin:6px 0 2px}.mode small{color:var(--mut);font-weight:400}
+.opts{display:grid;gap:10px}
+.opts button{background:var(--card2);padding:16px;font-size:1.1rem}
+.opts.five{grid-template-columns:repeat(5,1fr)}.opts.five button{font-size:1.5rem;padding:16px 0;text-transform:uppercase}
+.opts button.right,button.right{background:var(--ok)}.opts button.wrong,button.wrong{background:var(--bad)}
+.bar{height:8px;background:#12163a;border-radius:9px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .3s}
+.mem{display:grid;gap:6px;margin-top:12px}
+.cardm{aspect-ratio:1;background:var(--card2);border-radius:10px;display:flex;align-items:center;justify-content:center;text-align:center;padding:2px;overflow:hidden;word-break:break-word;color:transparent;user-select:none;cursor:pointer}
+.cardm.f{background:var(--acc);color:#fff}.cardm.m{background:var(--ok);color:#fff}.cardm.j{background:var(--warn);color:#fff}
+.ws{display:grid;gap:3px;margin:12px auto;max-width:460px}
+.ws button{padding:0;aspect-ratio:1;background:var(--card2);border-radius:6px;font-size:clamp(.7rem,3.2vw,1.1rem);font-weight:700}
+.ws button.s{background:var(--warn)}.ws button.fd{background:var(--ok)}
+.chips span{display:inline-block;background:var(--card2);padding:5px 10px;border-radius:99px;margin:3px;font-size:.9rem}.chips span.d{background:var(--ok);text-decoration:line-through}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+.cols button{display:block;width:100%;margin-bottom:8px;background:var(--card2);padding:14px 6px}
+.cols button.sel{background:var(--warn);color:#000}.cols button.m{background:var(--ok);pointer-events:none}.cols button.wrong{animation:shake .4s;background:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tiles button{background:var(--card2)}
+.slot{min-height:56px;background:#12163a;border-radius:12px;padding:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.slot span{background:var(--acc);padding:6px 10px;border-radius:8px;font-weight:600}
+@media(max-width:520px){.opts.five button{font-size:1.2rem}}
