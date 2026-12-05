@@ -2,6 +2,7 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{db}/documents {
     function signed() { return request.auth != null; }
+    // Admin = usuario con correo/contraseña (no anónimo) cuyo UID existe en la colección admins.
     function isAdmin() {
       return signed()
         && request.auth.token.firebase.sign_in_provider != 'anonymous'
@@ -14,7 +15,7 @@ service cloud.firestore {
       allow create: if signed() && request.resource.data.points == 0;
       allow update: if isAdmin() || (signed()
         && request.resource.data.diff(resource.data).affectedKeys()
-             .hasOnly(['points','sessions','lastSeen','devices','multiDevice'])
+             .hasOnly(['points', 'sessions', 'lastSeen', 'devices', 'multiDevice'])
         && request.resource.data.points >= resource.data.points);
       allow delete: if isAdmin();
     }
@@ -25,16 +26,17 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // Cualquiera puede crear una palabra nueva (no puede pisar una existente); solo el admin edita o borra.
     match /words/{id} {
       allow read: if signed();
       allow create: if signed() && request.resource.data.keys()
-        .hasOnly(['es','en','esN','enN','type','area','forms','addedBy','addedById','createdAt']);
+        .hasOnly(['es', 'en', 'esN', 'enN', 'type', 'area', 'forms', 'addedBy', 'addedById', 'createdAt']);
       allow update, delete: if isAdmin();
     }
 
     match /reports/{id} {
       allow create: if signed() && request.resource.data.keys()
-        .hasOnly(['wordId','es','en','note','by','byId','createdAt','status']);
+        .hasOnly(['wordId', 'es', 'en', 'note', 'by', 'byId', 'createdAt', 'status']);
       allow read, update, delete: if isAdmin();
     }
 
@@ -43,6 +45,7 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // Solo se puede leer el propio documento; nadie escribe desde la app (se crea a mano en la consola).
     match /admins/{uid} {
       allow read: if signed() && request.auth.uid == uid;
       allow write: if false;
