@@ -1,35 +1,36 @@
-import {$, esc, clean} from '../core/utils.js';
+import {$, esc, rnd} from '../core/utils.js';
 import {state, addT} from '../core/state.js';
-import {MODE_LABEL} from './g-common.js';
-import {pickRound, clue} from './g-round.js';
 import {G, info, progress, endGame} from './engine.js';
+import {verbsPool, enabledTenses, MODE_LABEL} from './g-common.js';
+import {SUBJECTS, make} from '../grammar/tenses.js';
+import {base} from '../grammar/conjugator.js';
+import {contract} from '../grammar/contractions.js';
 
-const CONTR = [["won't", 'will not'], ["can't", 'cannot'], ["don't", 'do not'], ["doesn't", 'does not'], ["didn't", 'did not'], ["isn't", 'is not'], ["aren't", 'are not'], ["wasn't", 'was not'], ["weren't", 'were not'], ["haven't", 'have not'], ["hasn't", 'has not'], ["hadn't", 'had not']];
-// Normaliza una respuesta: acepta contracciones (isn't = is not) y no exige mayúsculas ni puntuación.
-export const normAns = s => { let x = String(s || '').toLowerCase().replace(/[\u2019`]/g, "'"); CONTR.forEach(([a, b]) => { x = x.split(a).join(b); }); return x.replace(/[.?!,]/g, '').trim().replace(/\s+/g, ' '); };
+const plain = s => String(s).toLowerCase().replace(/[’‘`]/g, `'`).replace(/[?.!,]/g, '').replace(/\s+/g, ' ').trim();
 
+// Conjugador: escribe la oración completa según el sujeto, el verbo, el tiempo y el tipo. Acepta forma completa o contraída.
 export function run() {
-  const P = state.preset || {}, N = state.cfg.rounds; let i = 0, score = 0, ok = 0;
+  const verbs = verbsPool(), tenses = enabledTenses('verb'), N = state.cfg.rounds;
+  if (verbs.length < 3) { G().innerHTML = `<p class='mut'>Esta carpeta tiene muy pocos verbos. Cambia «Practicar con».</p>`; return; }
+  let i = 0, score = 0, ok = 0;
   (function next() {
     if (i >= N) return endGame('Conjugador', score, `${ok} de ${N} correctas`);
-    const q = pickRound(P, false);
-    if (!q) return endGame('Conjugador', score, 'No hay tiempos habilitados.');
-    state.curW = q.be ? null : q.w;
-    info(`${i + 1}/${N} · ⭐${score}`);
-    G().innerHTML = progress(i, N) + `<div class='mut center'>${esc(q.t.name)} · ${MODE_LABEL[q.m]}</div><div class='big'>${esc(clue(q))}</div><div class='mut center'>${esc(q.w.es)}</div>
-      <div class='formula' id='hint' style='display:none'>${esc(q.t.formula[q.m])}</div>
-      <input id='cIn' autocomplete='off' autocapitalize='off' placeholder='Escribe la oración completa'><div class='msg' id='cMsg'></div>
-      <div class='row' style='margin-top:10px'><button id='cGo'>Comprobar</button><button class='sec' id='cHint'>💡 Ver fórmula</button></div>`;
+    const w = rnd(verbs), s = rnd(SUBJECTS).en, t = rnd(tenses), m = rnd(['aff', 'neg', 'q']);
+    const sol = make(t.id, s, w.en, m), short = contract(sol.tokens).join(' '), okSet = new Set([plain(sol.text), plain(short)]);
+    state.curW = w; info(`${i + 1}/${N} · ⭐${score}`);
+    G().innerHTML = progress(i, N)
+      + `<div class='row center'><span class='tag'>${esc(t.group)}</span><span class='tag'>${esc(t.name)}</span><span class='tag'>${MODE_LABEL[m]}</span></div>`
+      + `<div class='big'>${esc(s)} + ${esc(base(w.en))}</div><div class='mut center'>${esc(w.es)}</div>`
+      + `<input id='cIn' autocomplete='off' autocapitalize='off' placeholder='Escribe la oración completa'><div class='msg' id='cMsg'></div>`
+      + `<div class='row' style='margin-top:10px'><button id='cGo'>Comprobar</button></div>`;
     const inp = $('#cIn'); inp.focus();
-    $('#cHint').onclick = () => { $('#hint').style.display = 'block'; };
     const go = () => {
       if (inp.disabled) return; inp.disabled = true;
-      const good = normAns(inp.value) === normAns(q.r.text);
+      const good = okSet.has(plain(inp.value));
       if (good) { score += 10; ok++; }
-      $('#hint').style.display = 'block';
       $('#cMsg').className = 'msg ' + (good ? 'o' : 'e');
-      $('#cMsg').textContent = good ? '¡Correcto!' : 'Correcta: ' + q.r.text;
-      i++; addT(setTimeout(next, good ? 1300 : 2600));
+      $('#cMsg').innerHTML = (good ? '¡Correcto! ' : 'Era: ') + `<b>${esc(sol.text)}</b> <span class='mut'>(${esc(short)}) · ${esc(t.formula[m])}</span>`;
+      i++; addT(setTimeout(next, good ? 1600 : 2800));
     };
     $('#cGo').onclick = go; inp.onkeydown = e => { if (e.key === 'Enter') go(); };
   })();
