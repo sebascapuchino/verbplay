@@ -1,0 +1,31 @@
+// Fichas de reglas básicas. Para agregar una ficha nueva, añade un objeto a este arreglo.
+// ex = [inglés, español]
+export const RULES = [
+  {title: 'Do o does (presente simple)', formula: 'I / you / we / they → <b>DO</b> · he / she / it → <b>DOES</b>',
+    points: ['Se usan en preguntas y negaciones del presente simple.', 'Después de do/does el verbo va en forma base: Does she play? (no plays).', 'En las afirmativas no hay auxiliar: she plays.'],
+    ex: [['Do you like pizza?', '¿Te gusta la pizza?'], ['He does not work here.', 'Él no trabaja aquí.']]},
+  {title: 'Tercera persona: +s / +es / +ies', formula: 'he / she / it + V<b>+s</b>',
+    points: ['Regular: play → plays.', 'Termina en s, sh, ch, x, z, o: +es (watch → watches, go → goes).', 'Consonante + y: y cambia a ies (study → studies).', 'Especial: have → has.'],
+    ex: [['She studies every night.', 'Ella estudia todas las noches.'], ['It goes fast.', 'Va rápido.']]},
+  {title: 'Gerundio: -ing', formula: 'V + <b>ing</b>',
+    points: ['Regular: work → working.', 'Termina en e muda: se quita la e (make → making).', 'Consonante-vocal-consonante corta: se duplica (run → running).', 'ie → ying (die → dying).'],
+    ex: [['They are running.', 'Ellos están corriendo.']]},
+  {title: 'Pasado: -ed e irregulares', formula: 'V + <b>ed</b> · o forma irregular (V2)',
+    points: ['Regular: play → played.', 'Termina en e: solo +d (love → loved).', 'Consonante + y: ied (study → studied).', 'Los irregulares se memorizan (go → went, eat → ate).'],
+    ex: [['I played yesterday.', 'Jugué ayer.'], ['We ate at home.', 'Comimos en casa.']]},
+  {title: 'Verbo to be (ser / estar)', formula: 'I → <b>am</b> · he / she / it → <b>is</b> · you / we / they → <b>are</b>',
+    points: ['Pasado: I / he / she / it → was; you / we / they → were.', 'Futuro: will be para todos los sujetos.', 'Negativa: to be + not. Pregunta: to be al inicio.', 'Con to be no se usa do/does.'],
+    ex: [['She is tired.', 'Ella está cansada.'], ['Were you at home?', '¿Estabas en casa?']]},
+  {title: 'Have o has', formula: 'I / you / we / they → <b>have</b> · he / she / it → <b>has</b>',
+    points: ['Presente perfecto: have/has + participio.', 'Pasado perfecto: had + participio.'],
+    ex: [['He has finished.', 'Él ha terminado.']]},
+  {title: 'Will y going to (futuro)', formula: '<b>will</b> + V · am/is/are + <b>going to</b> + V',
+    points: ['Will: decisiones al momento, promesas, predicciones.', 'Going to: planes ya decididos.', 'Con will el verbo no cambia para ningún sujeto.'],
+    ex: [['I will help you.', 'Te ayudaré.'], ['We are going to travel.', 'Vamos a viajar.']]},
+  {title: 'Orden de la oración', formula: 'Afirmativa: S + (aux) + V · Negativa: S + aux + not + V · Pregunta: Aux + S + V ?',
+    points: ['En presente y pasado simple, la afirmativa no lleva auxiliar; negativa y pregunta usan do/does/did.', 'En los demás tiempos el auxiliar ya está en la afirmativa y solo cambia de lugar.', 'Después del auxiliar el verbo principal va en forma base (excepto continuo y perfecto).'],
+    ex: [['Did they win?', '¿Ganaron?'], ['She will not come.', 'Ella no vendrá.']]},
+  {title: 'Auxiliar según el tiempo', formula: 'Presente simple → do/does · Pasado simple → did · Continuo → to be + ing · Perfecto → have/has/had + V3 · Futuro → will / going to',
+    points: ['Si sabes el tiempo, sabes el auxiliar.', 'Practica en los juegos Auxiliares y Conjugador.'],
+    ex: [['Has she eaten?', '¿Ha comido?']]}
+];
