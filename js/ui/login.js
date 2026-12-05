@@ -1,15 +1,14 @@
-import {$, slug, norm, esc, toast, openModal, closeModal} from '../core/utils.js';
+import {$, norm, slug, toast, openModal, closeModal, esc} from '../core/utils.js';
 import {state, DEV, clearT} from '../core/state.js';
 import {FB, db, fs, ensureAuth} from '../core/firebase.js';
 import {loadWords} from '../core/words.js';
 import {refreshHeader} from '../core/points.js';
-import {screen} from './nav.js';
-import {showMenu} from './menu.js';
+import {screen} from './screens.js';
 
-let namesCache = null, pending = null;
+let pending = null, namesCache = null;
 
-// Entra con nombre y apellido. Si el nombre ya existe en otro dispositivo, pide confirmación y lo marca en el panel admin.
-export async function startSession(name, confirmed = false) {
+// Entrada sin contraseña: nombre y apellido. Si el nombre ya existe en otro dispositivo se pide confirmar.
+async function start(name, confirmed) {
   const msg = $('#loginMsg'); msg.textContent = '';
   if (name.split(' ').filter(Boolean).length < 2 || name.length < 5) { msg.textContent = 'Escribe tu nombre y apellido.'; return; }
   const id = slug(name);
@@ -20,7 +19,7 @@ export async function startSession(name, confirmed = false) {
       const ref = fs.doc(db, 'users', id), snap = await fs.getDoc(ref);
       if (!snap.exists()) {
         await fs.setDoc(ref, {name, points: 0, sessions: 1, createdAt: fs.serverTimestamp(), lastSeen: fs.serverTimestamp(), devices: [DEV], multiDevice: false});
-        try { await fs.setDoc(fs.doc(db, 'names', id), {name}); } catch (e) { /* el autocompletado es opcional */ }
+        try { await fs.setDoc(fs.doc(db, 'names', id), {name}); } catch (e) { console.warn(e); }
       } else {
         const d = snap.data(); name = d.name || name;
         if (!(d.devices || []).includes(DEV)) {
@@ -30,23 +29,25 @@ export async function startSession(name, confirmed = false) {
       }
     }
   } catch (e) { console.error(e); toast('Sin conexión con Firebase: modo local'); }
-  state.user = {name, id};
+  state.user = {id, name};
   localStorage.vp_user = JSON.stringify(state.user);
-  await loadWords();
-  showMenu();
+  await loadWords(); refreshHeader();
+  $('#hello').textContent = 'Hola, ' + name.split(' ')[0] + ' 👋';
+  screen('sMenu');
 }
 
 export function initLogin() {
-  $('#btnStart').onclick = () => startSession($('#inName').value.trim().replace(/\s+/g, ' '));
+  $('#btnStart').onclick = () => start($('#inName').value.trim().replace(/ +/g, ' '), false);
   $('#inName').addEventListener('keydown', e => { if (e.key === 'Enter') $('#btnStart').click(); });
+  $('#devYes').onclick = () => { closeModal('mDev'); start(pending, true); };
   $('#inName').addEventListener('input', async e => {
     if (!FB || e.target.value.length < 2) return;
     try {
       if (!namesCache) { await ensureAuth(); const s = await fs.getDocs(fs.collection(db, 'names')); namesCache = s.docs.map(d => d.data().name); }
       $('#dlNames').innerHTML = namesCache.filter(n => norm(n).includes(norm(e.target.value))).slice(0, 8).map(n => `<option value='${esc(n)}'>`).join('');
-    } catch (err) { /* sin autocompletado */ }
+    } catch (err) { console.warn(err); }
   });
-  $('#devYes').onclick = () => { closeModal('mDev'); startSession(pending, true); };
   $('#btnOut').onclick = () => { localStorage.removeItem('vp_user'); state.user = null; clearT(); refreshHeader(); screen('sLogin'); };
-  try { const u = JSON.parse(localStorage.vp_user || 'null'); if (u && u.name) { $('#inName').value = u.name; startSession(u.name); } } catch (e) { /* sin sesión previa */ }
+  const saved = localStorage.vp_user;
+  if (saved) { try { const u = JSON.parse(saved); $('#inName').value = u.name; start(u.name, false); } catch (e) { console.warn(e); } }
 }
