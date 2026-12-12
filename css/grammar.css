@@ -3,12 +3,57 @@
 .gcard{background:var(--card);border-radius:18px;padding:18px;margin-top:14px}
 .gcard h3{margin-top:0}
 .gcard ul{margin:8px 0;padding-left:20px;color:var(--mut)}
-.gcard .ex{background:var(--card2);border-radius:10px;padding:8px 12px;margin:6px 0}
-.gcard .ex small{display:block;color:var(--mut)}
 .tn{display:block;width:100%;text-align:left;background:var(--card);margin-top:10px;padding:14px 16px}
 .tn.locked{opacity:.55}
+.tn .bricks{margin:8px 0 0}
+.tn .brick{padding:3px 8px;font-size:.75rem;border-radius:8px}
 .gt{overflow-x:auto;margin-top:10px}
 .gt table{width:100%;border-collapse:collapse;font-size:.9rem}
 .gt th,.gt td{padding:8px;border-bottom:1px solid #2f3868;text-align:left}
 .gt th{color:var(--mut)}.gt b{color:var(--warn)}
 .gh2{margin:20px 0 4px;color:var(--acc2);font-weight:700}
+
+/* Fichas visuales */
+.ex{background:var(--card2);border-radius:10px;padding:8px 12px;margin:6px 0}
+.ex small{display:block;color:var(--mut)}
+.ficha{background:var(--card);border-radius:20px;margin-top:14px;overflow:hidden;box-shadow:0 8px 24px #0005}
+.fh{display:flex;align-items:center;gap:12px;padding:14px 18px;background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.ficha.g-pres .fh{background:linear-gradient(90deg,#16a34a,#22d3ee)}
+.ficha.g-past .fh{background:linear-gradient(90deg,#d97706,#ef4444)}
+.ficha.g-fut .fh{background:linear-gradient(90deg,#7c5cff,#ec4899)}
+.ficha.g-be .fh{background:linear-gradient(90deg,#0ea5e9,#7c5cff)}
+.fh h3{margin:0;color:#fff}.fh small{color:#ffffffcc}.fe{font-size:1.8rem}
+.fbody{padding:16px 18px}
+.fbody ul{margin:8px 0;padding-left:20px;color:var(--mut)}
+.fsec{margin:12px 0}
+.fl{color:var(--acc2);font-weight:700;margin-bottom:4px}
+.chips2 span{display:inline-block;background:var(--card2);padding:4px 10px;border-radius:99px;margin:3px 4px 3px 0;font-size:.85rem}
+.frm{background:#12163a;border-radius:12px;padding:12px 14px;font-size:1.05rem;margin:8px 0}
+.frm b{color:var(--warn)}
+.frow{background:#12163a;border-radius:14px;padding:12px 14px;margin:10px 0;border-left:5px solid var(--ok)}
+.frow.neg{border-left-color:var(--bad)}.frow.q{border-left-color:var(--warn)}
+.fm{font-weight:700;margin-bottom:2px}
+.fex{font-size:1.2rem;margin-top:8px}
+.subs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.subs button{padding:6px 12px;background:var(--card2)}.subs button.on{background:var(--acc)}
+details.fsec summary{cursor:pointer;color:var(--mut);padding:6px 0}
+
+/* Ladrillos de fórmula y palabras coloreadas */
+.bricks{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0}
+.brick{padding:8px 12px;border-radius:12px;font-weight:800;font-size:1rem}
+.brick small{display:block;font-weight:400;font-size:.68rem;opacity:.85}
+.brick.subj{background:#1e3a8a;color:#dbeafe}
+.brick.aux{background:#9a3412;color:#ffedd5}
+.brick.neg{background:#991b1b;color:#fee2e2}
+.brick.verb{background:#166534;color:#dcfce7}
+.brick.comp{background:#52525b;color:#f4f4f5}
+.brick.q{background:var(--card2);color:var(--txt)}
+.plus{color:var(--mut);font-weight:800}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.w{padding:2px 8px;border-radius:8px;font-weight:700}
+.w.subj{background:#1e3a8a88;color:#bfdbfe}
+.w.aux{background:#9a341288;color:#fed7aa}
+.w.neg{background:#991b1b88;color:#fecaca}
+.w.verb{background:#16653488;color:#bbf7d0}
+.w.comp{background:#52525b88;color:#e4e4e7}
+.sent .w{margin:0 1px}
