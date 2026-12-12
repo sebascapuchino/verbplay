@@ -1,5 +1,5 @@
 // Registro de juegos. Para añadir uno nuevo: crea js/games/<nombre>.js con «export function run()» y agrégalo aquí.
-export const GAME_GROUPS = ['Vocabulario', 'Gramática'];
+export const GAME_GROUPS = ['Vocabulario', 'Gramática', 'Rutas'];
 export const GAMES = [
   {k: 'multi', group: 'Vocabulario', e: '🎯', t: 'Selección múltiple', d: 'Elige la correcta entre 3 opciones', load: () => import('./multi.js')},
   {k: 'type', group: 'Vocabulario', e: '⌨️', t: 'Palabra arriba', d: 'Mira la palabra y escribe su traducción', load: () => import('./type.js')},
@@ -10,6 +10,7 @@ export const GAMES = [
   {k: 'rush', group: 'Vocabulario', e: '⏱️', t: 'Contra el reloj', d: 'Sale una letra: escribe 3 verbos con ella', load: () => import('./rush.js')},
   {k: 'conjugate', group: 'Gramática', e: '🔧', t: 'Conjugador', d: 'Escribe la oración según el tiempo y el sujeto', load: () => import('./conjugate.js')},
   {k: 'formula', group: 'Gramática', e: '🧩', t: 'Arma la oración', d: 'Ordena las palabras siguiendo la fórmula', load: () => import('./formula.js')},
-  {k: 'aux', group: 'Gramática', e: '🔀', t: 'Auxiliares y to be', d: 'Do, does, did, am, is, are, was, were, will...', load: () => import('./aux.js')}
+  {k: 'aux', group: 'Gramática', e: '🔀', t: 'Auxiliares y to be', d: 'Do, does, did, am, is, are, was, were, will...', load: () => import('./aux.js')},
+  {k: 'routes', group: 'Rutas', e: '🗺️', t: 'Rutas de un día', d: 'Sigue un día narrado y completa cada escena', load: () => import('./route.js')}
 ];
 export const gameById = k => GAMES.find(g => g.k === k);
