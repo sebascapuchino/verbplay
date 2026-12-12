@@ -3,13 +3,14 @@ import {loadWords} from './core/words.js';
 import {initMenu} from './ui/menu.js';
 import {initDictionary} from './ui/dictionary.js';
 import {initGrammar} from './ui/grammar-view.js';
+import {initTips} from './ui/tips-view.js';
 import {initAddWord} from './ui/add-word.js';
 import {initReport} from './ui/report.js';
 import {initLogin} from './ui/login.js';
 
 // Punto de entrada: conecta cada pantalla y carga las palabras.
 document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => closeModal(b.dataset.close));
-initMenu(); initDictionary(); initGrammar(); initAddWord(); initReport();
+initMenu(); initDictionary(); initGrammar(); initTips(); initAddWord(); initReport();
 loadWords().then(initLogin);
 
 // El panel admin (acceso secreto con 5 clics en el logo) se carga aparte y solo si existe.

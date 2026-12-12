@@ -7,6 +7,7 @@
 <link rel='stylesheet' href='css/base.css'>
 <link rel='stylesheet' href='css/games.css'>
 <link rel='stylesheet' href='css/grammar.css'>
+<link rel='stylesheet' href='css/tips.css'>
 <link rel='stylesheet' href='css/admin.css'>
 </head>
 <body>
@@ -27,7 +28,7 @@
 
 <section class='screen' id='sMenu'>
 <div class='row between'><h2 id='hello'></h2>
-<div class='row'><button id='btnGrammar' class='sec'>📐 Gramática</button><button id='btnDict' class='sec'>📚 Diccionario</button><button id='btnAdd' class='ok'>➕ Agregar palabra</button></div></div>
+<div class='row'><button id='btnTips' class='sec'>💡 Tips</button><button id='btnGrammar' class='sec'>📐 Gramática</button><button id='btnDict' class='sec'>📚 Diccionario</button><button id='btnAdd' class='ok'>➕ Agregar palabra</button></div></div>
 <div class='row' style='margin:14px 0'><span class='mut'>Practicar con:</span><select id='poolSel' style='max-width:300px'></select></div>
 <div id='modes'></div>
 </section>
@@ -49,6 +50,11 @@
 <div class='row between' style='margin-bottom:10px'><button class='sec' id='gramBack'>← Menú</button><h2 style='margin:0'>📐 Gramática</h2><span></span></div>
 <div class='seg' id='gramTabs'><button data-gt='rules'>Reglas básicas</button><button data-gt='tenses'>Tiempos</button><button data-gt='be'>Verbo to be</button></div>
 <div id='gramBody'></div>
+</section>
+
+<section class='screen' id='sTips'>
+<div class='row between' style='margin-bottom:10px'><button class='sec' id='tipsBack'>← Menú</button><h2 style='margin:0'>💡 Tips</h2><span class='pill' id='tipsInfo'></span></div>
+<div id='tipsBody'></div>
 </section>
 
 <section class='screen' id='sGame'>
