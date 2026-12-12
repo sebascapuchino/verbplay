@@ -1,0 +1,74 @@
+/* VerbPlay · Tema de lectura (Fase 9)
+   Claro por defecto; oscuro con html[data-theme='dark']. Se carga al final para sobrescribir los demás estilos.
+   Contrastes: texto principal y atenuado ≥ 7:1; letra blanca sobre botones y cabeceras de color ≥ 5:1. */
+:root{--bg:#f4f6fb;--card:#ffffff;--card2:#e9edfb;--inset:#f0f3fc;--line:#c7cfe8;--txt:#12172e;--mut:#444c73;--acc:#5b3df5;--acc2:#0e7490;--ok:#15803d;--bad:#b91c1c;--warn:#92400e;--okt:#15803d;--badt:#b91c1c;--acct:#5b3df5;--hdr:#f4f6fbee;--sh:0 2px 10px #1b244a1f}
+html[data-theme='dark']{--bg:#0b0e1f;--card:#161b36;--card2:#1f2650;--inset:#0f1330;--line:#3a4580;--txt:#f4f6ff;--mut:#c3cbf0;--acc2:#67e8f9;--warn:#fbbf24;--okt:#4ade80;--badt:#fca5a5;--acct:#a5b4fc;--hdr:#0b0e1fee;--sh:0 6px 18px #0008}
+
+/* Base: fondo plano, letra más grande y más aire */
+html{font-size:17px}
+body{background:var(--bg);line-height:1.6}
+header{background:var(--hdr);box-shadow:0 1px 0 var(--line)}
+#logo{background-image:linear-gradient(90deg,var(--acct),var(--acc2))}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+::placeholder{color:var(--mut);opacity:.8}
+
+/* Tarjetas con borde definido en lugar de sombras profundas */
+.card,.dc,.mode,.folder,.ficha,.gcard,.tcard,.tn,.rcard,.letters button{box-shadow:var(--sh),0 0 0 1px var(--line)}
+.seg{box-shadow:0 0 0 1px var(--line)}
+
+/* Fondos que estaban fijos en azul oscuro */
+input,select{background:var(--inset);border-color:var(--line)}
+.sug,.bar,.slot,.formula,.frm,.frow,.qz{background:var(--inset)}
+th,td,.gt th,.gt td{border-bottom-color:var(--line)}
+.dc .fm{border-top-color:var(--line)}
+.rdot{border-color:var(--line)}.rline{background:var(--line)}
+.scene{background:var(--card2)}
+
+/* Letra de los botones según su fondo */
+button.sec,.opts button,.cols button,.tiles button,.ws button,.letters button,.subs button,.mode,.folder,.tn,.rcard{color:var(--txt)}
+.seg button.on,.letters button.on,.subs button.on,.opts button.right,.opts button.wrong,button.right,button.wrong,.cols button.m,.cols button.sel,.ws button.s,.ws button.fd,.chips span.d,.slot span,.lnk:hover,.badge{color:#fff}
+html[data-theme='dark'] .cols button.sel,html[data-theme='dark'] .ws button.s,html[data-theme='dark'] .cardm.j,html[data-theme='dark'] .badge{color:#111}
+.cardm.j{color:#fff}
+
+/* Mensajes y sellos legibles en ambos temas */
+.msg.o{color:var(--okt)}.msg.e{color:var(--badt)}
+.stamp.ok{color:var(--okt);border-color:var(--okt)}.stamp.no{color:var(--badt);border-color:var(--badt)}
+
+/* Cabeceras de ficha: tonos profundos con letra blanca (≥ 5:1) */
+.fh{background:linear-gradient(90deg,#5b3df5,#0e7490)}
+.ficha.g-pres .fh{background:linear-gradient(90deg,#15803d,#0e7490)}
+.ficha.g-past .fh{background:linear-gradient(90deg,#b45309,#b91c1c)}
+.ficha.g-fut .fh{background:linear-gradient(90deg,#5b3df5,#be185d)}
+.ficha.g-be .fh{background:linear-gradient(90deg,#0369a1,#5b3df5)}
+.fh h3{color:#fff}.fh small{color:#f1f5ff}
+
+/* Palabras coloreadas: pastel con texto oscuro en el tema claro */
+.w.subj{background:#dbeafe;color:#1e3a8a}
+.w.aux{background:#ffedd5;color:#7c2d12}
+.w.neg{background:#fee2e2;color:#7f1d1d}
+.w.verb{background:#dcfce7;color:#14532d}
+.w.comp{background:#e4e4e7;color:#27272a}
+html[data-theme='dark'] .w.subj{background:#1e3a8a88;color:#bfdbfe}
+html[data-theme='dark'] .w.aux{background:#9a341288;color:#fed7aa}
+html[data-theme='dark'] .w.neg{background:#991b1b88;color:#fecaca}
+html[data-theme='dark'] .w.verb{background:#16653488;color:#bbf7d0}
+html[data-theme='dark'] .w.comp{background:#52525b88;color:#e4e4e7}
+
+/* Tamaños mínimos más cómodos */
+.pill{font-size:.9rem}
+.tag{font-size:.85rem}
+.msg{font-size:.95rem}
+.gh{font-size:.9rem}
+.chips2 span{font-size:.9rem}
+.dc .fm{font-size:.95rem}
+table,.gt table{font-size:.95rem}
+.tn .brick{font-size:.8rem}
+.brick small{font-size:.78rem;opacity:1}
+button.ghost{font-size:.85rem;opacity:.7}
+.dc .rp{opacity:.5}
+.letters button{font-size:.95rem}
+.letters button:disabled{opacity:.35}
+.tn.locked{opacity:.7}
+
+/* Controles de tema y tamaño en el encabezado */
+#btnTheme,#fsDown,#fsUp{padding:6px 12px}

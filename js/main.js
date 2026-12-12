@@ -1,5 +1,6 @@
 import {closeModal} from './core/utils.js';
 import {loadWords} from './core/words.js';
+import {initTheme} from './ui/theme.js';
 import {initMenu} from './ui/menu.js';
 import {initDictionary} from './ui/dictionary.js';
 import {initGrammar} from './ui/grammar-view.js';
@@ -10,6 +11,7 @@ import {initLogin} from './ui/login.js';
 
 // Punto de entrada: conecta cada pantalla y carga las palabras.
 document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => closeModal(b.dataset.close));
+initTheme();
 initMenu(); initDictionary(); initGrammar(); initTips(); initAddWord(); initReport();
 loadWords().then(initLogin);
 
