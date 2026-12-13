@@ -2,11 +2,15 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{db}/documents {
     function signed() { return request.auth != null; }
-    // Admin = usuario con correo/contraseña (no anónimo) cuyo UID existe en la colección admins.
+    // UIDs de los administradores (profesores). Se copian desde Authentication > Users. Agrega aquí a cada profesor nuevo.
+    function adminUids() { return ['MqirAMA9IqTXyvIK79Ln85jPcKM2']; }
+    // Admin = usuario con correo/contraseña (no anónimo) cuyo UID está en la lista de arriba
+    // (o, opcionalmente, tiene un documento en la colección admins).
     function isAdmin() {
       return signed()
         && request.auth.token.firebase.sign_in_provider != 'anonymous'
-        && exists(/databases/$(db)/documents/admins/$(request.auth.uid));
+        && (request.auth.uid in adminUids()
+            || exists(/databases/$(db)/documents/admins/$(request.auth.uid)));
     }
 
     match /users/{id} {
@@ -45,7 +49,7 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
-    // Solo se puede leer el propio documento; nadie escribe desde la app (se crea a mano en la consola).
+    // Opcional: documentos con UID de profesores adicionales. Solo se puede leer el propio; nadie escribe desde la app.
     match /admins/{uid} {
       allow read: if signed() && request.auth.uid == uid;
       allow write: if false;
