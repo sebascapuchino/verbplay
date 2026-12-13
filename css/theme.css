@@ -1,28 +1,31 @@
-/* VerbPlay · Tema de lectura (Fase 9)
+/* VerbPlay · Tema y diseño visual (Fases 9 y 10)
    Claro por defecto; oscuro con html[data-theme='dark']. Se carga al final para sobrescribir los demás estilos.
+   Regla de oro: toda superficie define fondo Y color de texto juntos, así ninguna letra queda invisible en ningún tema.
    Contrastes: texto principal y atenuado ≥ 7:1; letra blanca sobre botones y cabeceras de color ≥ 5:1. */
 :root{--bg:#f4f6fb;--card:#ffffff;--card2:#e9edfb;--inset:#f0f3fc;--line:#c7cfe8;--txt:#12172e;--mut:#444c73;--acc:#5b3df5;--acc2:#0e7490;--ok:#15803d;--bad:#b91c1c;--warn:#92400e;--okt:#15803d;--badt:#b91c1c;--acct:#5b3df5;--hdr:#f4f6fbee;--sh:0 2px 10px #1b244a1f}
 html[data-theme='dark']{--bg:#0b0e1f;--card:#161b36;--card2:#1f2650;--inset:#0f1330;--line:#3a4580;--txt:#f4f6ff;--mut:#c3cbf0;--acc2:#67e8f9;--warn:#fbbf24;--okt:#4ade80;--badt:#fca5a5;--acct:#a5b4fc;--hdr:#0b0e1fee;--sh:0 6px 18px #0008}
 
 /* Base: fondo plano, letra más grande y más aire */
 html{font-size:17px}
-body{background:var(--bg);line-height:1.6}
+body{background:var(--bg);color:var(--txt);line-height:1.6}
 header{background:var(--hdr);box-shadow:0 1px 0 var(--line)}
 #logo{background-image:linear-gradient(90deg,var(--acct),var(--acc2))}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
 ::placeholder{color:var(--mut);opacity:.8}
+
+/* Seguro anti letras invisibles: cada superficie fija su color de texto */
+.card,.ficha,.gcard,.tcard,.scene,.frow,.ex,.dc,.qz,.fbody,.fsec,.mode,.folder,.tn,.rcard,.toast,.modal .card,.sug,.slot,.formula,.frm{color:var(--txt)}
+.fh{color:#fff}
 
 /* Tarjetas con borde definido en lugar de sombras profundas */
 .card,.dc,.mode,.folder,.ficha,.gcard,.tcard,.tn,.rcard,.letters button{box-shadow:var(--sh),0 0 0 1px var(--line)}
 .seg{box-shadow:0 0 0 1px var(--line)}
 
 /* Fondos que estaban fijos en azul oscuro */
-input,select{background:var(--inset);border-color:var(--line)}
+input,select{background:var(--inset);border-color:var(--line);color:var(--txt)}
 .sug,.bar,.slot,.formula,.frm,.frow,.qz{background:var(--inset)}
 th,td,.gt th,.gt td{border-bottom-color:var(--line)}
 .dc .fm{border-top-color:var(--line)}
-.rdot{border-color:var(--line)}.rline{background:var(--line)}
-.scene{background:var(--card2)}
 
 /* Letra de los botones según su fondo */
 button.sec,.opts button,.cols button,.tiles button,.ws button,.letters button,.subs button,.mode,.folder,.tn,.rcard{color:var(--txt)}
@@ -54,21 +57,98 @@ html[data-theme='dark'] .w.neg{background:#991b1b88;color:#fecaca}
 html[data-theme='dark'] .w.verb{background:#16653488;color:#bbf7d0}
 html[data-theme='dark'] .w.comp{background:#52525b88;color:#e4e4e7}
 
-/* Tamaños mínimos más cómodos */
-.pill{font-size:.9rem}
-.tag{font-size:.85rem}
-.msg{font-size:.95rem}
-.gh{font-size:.9rem}
-.chips2 span{font-size:.9rem}
-.dc .fm{font-size:.95rem}
-table,.gt table{font-size:.95rem}
-.tn .brick{font-size:.8rem}
-.brick small{font-size:.78rem;opacity:1}
-button.ghost{font-size:.85rem;opacity:.7}
-.dc .rp{opacity:.5}
-.letters button{font-size:.95rem}
-.letters button:disabled{opacity:.35}
-.tn.locked{opacity:.7}
-
 /* Controles de tema y tamaño en el encabezado */
 #btnTheme,#fsDown,#fsUp{padding:6px 12px}
+
+/* ===== Rediseño (Fase 10): todo más grande y visual ===== */
+button{padding:14px 20px;border-radius:14px}
+input,select{padding:14px 16px;font-size:1.05rem;border-radius:14px}
+.card{padding:26px;border-radius:24px}
+.pill{font-size:.95rem;padding:7px 14px}
+.tag{font-size:.9rem;padding:3px 12px}
+.msg{font-size:1rem}
+button.ghost{font-size:.9rem;opacity:.75}
+.dc .rp{opacity:.55}
+.letters button{font-size:1rem;width:38px}
+.letters button:disabled{opacity:.35}
+table,.gt table{font-size:1rem}
+
+/* Menú de juegos */
+.gh{font-size:1rem;margin:32px 0 12px;color:var(--acct);font-weight:800}
+.grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.mode{padding:24px;min-height:170px;border-radius:24px;border-top:7px solid var(--acc)}
+.mode:hover{border-color:var(--acc)}
+.mode .e{font-size:3.2rem;line-height:1.1}
+.mode b{font-size:1.25rem;margin:10px 0 4px}
+.mode small{font-size:1rem}
+.opts{gap:14px}
+.opts button{padding:22px;font-size:1.35rem;border-radius:18px}
+
+/* Diccionario */
+.dict{grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}
+.dc{padding:26px;border-radius:24px;border-left-width:8px}
+.dc .es,.dc .en{font-size:2.2rem}
+.dc .fm{font-size:1rem}
+.folders{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.folder{padding:28px;border-radius:24px}
+.folder .e{font-size:3.2rem}
+.folder b{font-size:1.2rem}
+
+/* Gramática: lista de tiempos y fichas */
+.gh2{font-size:1.35rem;margin:30px 0 8px}
+.tn{padding:22px 24px;border-radius:22px;font-size:1.15rem;margin-top:12px}
+.tn .brick{font-size:.95rem;padding:6px 12px}
+.ficha{border-radius:28px;margin-top:22px}
+.fh{padding:24px 28px;gap:18px}
+.fe{font-size:2.4rem;width:68px;height:68px;display:grid;place-items:center;background:#ffffff2e;border-radius:20px;flex:0 0 auto}
+.fh h3{font-size:1.7rem}
+.fh small{font-size:1rem}
+.fbody{padding:26px 28px}
+.fbody p{font-size:1.1rem}
+.fbody ul{font-size:1.1rem}
+.fsec{margin:22px 0;padding:20px 22px;background:var(--inset);border-radius:20px}
+.fsec .frow,.fsec .frm,.fsec .ex,.fsec .qz{background:var(--card)}
+.fl{font-size:1.15rem;color:var(--acct);margin-bottom:10px}
+.frm{font-size:1.3rem;padding:18px 20px;border-radius:16px}
+.bricks{gap:10px;margin:12px 0}
+.brick{padding:12px 18px;font-size:1.2rem;border-radius:14px}
+.brick small{font-size:.85rem;opacity:1}
+.plus{font-size:1.3rem}
+.frow{padding:20px 22px;border-radius:20px;border-left-width:8px;margin:14px 0}
+.fm{font-size:1.15rem;margin-bottom:6px}
+.fex{font-size:1.65rem;line-height:1.9;margin-top:12px}
+.ex{padding:16px 20px;border-radius:16px;font-size:1.3rem;margin:10px 0}
+.ex small{font-size:1.05rem;margin-top:2px}
+.chips2 span{font-size:1.05rem;padding:7px 16px;background:var(--card);box-shadow:0 0 0 1px var(--line)}
+.legend{gap:8px}
+.legend .w{font-size:1rem;padding:5px 14px}
+.w{padding:3px 11px;border-radius:10px}
+.subs button{padding:10px 16px;font-size:1.05rem}
+
+/* Tips: tarjeta grande para deslizar */
+.tcard{max-width:580px;min-height:460px;padding:32px;border-radius:30px}
+.tcard h2{font-size:2rem}
+.tt{font-size:1.35rem;line-height:1.6}
+.tcard .brick{font-size:1.15rem}
+.tcard .ex{font-size:1.35rem}
+.stamp{font-size:1.25rem;padding:6px 16px}
+.tbtns{gap:36px}
+.tbtns button{width:88px;height:88px;font-size:2.3rem}
+.qz{padding:18px 20px;border-radius:18px}
+.qz p{font-size:1.3rem}
+.qo{padding:12px 22px;font-size:1.1rem}
+.lnk{padding:12px 18px;font-size:1.05rem}
+.wk{margin:16px 0}
+
+/* Móvil: bloques a una columna y letra cómoda */
+@media(max-width:520px){
+  .grid{grid-template-columns:1fr 1fr;gap:12px}
+  .mode{padding:18px;min-height:150px}
+  .mode .e{font-size:2.6rem}
+  .dict{grid-template-columns:1fr}
+  .fbody{padding:20px}
+  .fsec{padding:16px}
+  .fex{font-size:1.45rem}
+  .dc .es,.dc .en{font-size:1.9rem}
+  .tcard{min-height:420px;padding:24px}
+}
