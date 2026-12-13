@@ -17,9 +17,10 @@ service cloud.firestore {
       allow get: if signed();
       allow list: if isAdmin();
       allow create: if signed() && request.resource.data.points == 0;
+      // El jugador solo puede cambiar estos campos (stats = contadores de práctica) y sus puntos solo pueden subir.
       allow update: if isAdmin() || (signed()
         && request.resource.data.diff(resource.data).affectedKeys()
-             .hasOnly(['points', 'sessions', 'lastSeen', 'devices', 'multiDevice'])
+             .hasOnly(['points', 'sessions', 'lastSeen', 'devices', 'multiDevice', 'stats'])
         && request.resource.data.points >= resource.data.points);
       allow delete: if isAdmin();
     }

@@ -1,5 +1,6 @@
 import {esc, shuffle, cap} from '../core/utils.js';
 import {state, addT} from '../core/state.js';
+import {track} from '../core/stats.js';
 import {verbForms} from '../grammar/conjugator.js';
 import {is3} from '../grammar/tenses.js';
 import {MODE_LABEL} from './g-common.js';
@@ -55,6 +56,7 @@ export function run() {
     G().innerHTML = progress(i, N) + `<div class='mut center'>${esc(q.t.name)} · ${MODE_LABEL[q.m]}</div><div class='big' style='font-size:1.3rem'>¿Cuál oración está bien escrita?</div>
       <div class='opts'>${opts.map(o => `<button data-o='${esc(o)}'>${esc(o)}</button>`).join('')}</div><div class='formula' id='fx' style='display:none'>${esc(q.t.formula[q.m])}</div>`;
     G().querySelectorAll('[data-o]').forEach(b => b.onclick = () => {
+      track(b.dataset.o === good, {tense: q.t.id, mode: q.m});
       G().querySelectorAll('[data-o]').forEach(x => { x.disabled = true; if (x.dataset.o === good) x.classList.add('right'); });
       if (b.dataset.o === good) { score += 10; ok++; } else b.classList.add('wrong');
       document.getElementById('fx').style.display = 'block';

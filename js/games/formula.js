@@ -1,5 +1,6 @@
 import {$, esc, shuffle, rnd} from '../core/utils.js';
 import {state, addT} from '../core/state.js';
+import {track} from '../core/stats.js';
 import {G, info, progress, endGame} from './engine.js';
 import {verbsPool, enabledTenses, MODE_LABEL} from './g-common.js';
 import {SUBJECTS, COMPLEMENTS, make} from '../grammar/tenses.js';
@@ -38,6 +39,7 @@ export function run() {
       if (chosen.length < bank.length) { $('#fMsg').className = 'msg e center'; $('#fMsg').textContent = 'Usa todas las palabras.'; return; }
       done = true;
       const good = chosen.map(k => bank[k].x).join(' ') === words.join(' ');
+      track(good, {tense: t.id, mode: m});
       if (good) { score += 10; ok++; }
       $('#fMsg').className = 'msg center ' + (good ? 'o' : 'e');
       $('#fMsg').innerHTML = (good ? '¡Correcto! ' : 'Era: ') + `<b>${esc(sol.text)}</b>`;

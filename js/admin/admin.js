@@ -4,6 +4,7 @@ import {load, openReports} from './store.js';
 import {csv} from './table.js';
 import {initEditor} from './editor.js';
 import * as users from './tabs/users.js';
+import * as analytics from './tabs/analytics.js';
 import * as words from './tabs/words.js';
 import * as reports from './tabs/reports.js';
 import * as areas from './tabs/areas.js';
@@ -13,8 +14,8 @@ import * as settings from './tabs/settings.js';
 
 // Panel de administración. Para añadir una pestaña: crea js/admin/tabs/<nombre>.js (render, y opcionalmente rows y filename),
 // agrega su botón en index.html y regístrala en TABS y BTN.
-const TABS = {u: users, w: words, r: reports, a: areas, f: forms, g: grammar, s: settings};
-const BTN = {u: 'tabU', w: 'tabW', r: 'tabR', a: 'tabA', f: 'tabF', g: 'tabG', s: 'tabS'};
+const TABS = {u: users, n: analytics, w: words, r: reports, a: areas, f: forms, g: grammar, s: settings};
+const BTN = {u: 'tabU', n: 'tabN', w: 'tabW', r: 'tabR', a: 'tabA', f: 'tabF', g: 'tabG', s: 'tabS'};
 let tab = 'u', ready = false;
 
 export async function refresh() {
