@@ -1,10 +1,10 @@
-// Pega aquí las credenciales de tu proyecto de Firebase (Configuración del proyecto > Tus apps > Web).
-// Estas claves de cliente son públicas por diseño: la seguridad real está en firestore.rules.
+// Credenciales de tu proyecto de Firebase (Configuración del proyecto > Tus apps > Web).
+// Estas claves de cliente son públicas por diseño: la seguridad real está en firestore.rules y en la colección admins.
 export const firebaseConfig = {
-  apiKey: 'TU_API_KEY',
-  authDomain: 'TU_PROYECTO.firebaseapp.com',
-  projectId: 'TU_PROYECTO',
-  storageBucket: 'TU_PROYECTO.appspot.com',
-  messagingSenderId: '000000000000',
-  appId: 'TU_APP_ID'
+  apiKey: 'AIzaSyBVGnvixKfchYs0sBWT740EznanWWZpxwY',
+  authDomain: 'seminario-fondos.firebaseapp.com',
+  projectId: 'seminario-fondos',
+  storageBucket: 'seminario-fondos.firebasestorage.app',
+  messagingSenderId: '453972359005',
+  appId: '1:453972359005:web:9115f89ed8eb8546ad9ab4'
 };
