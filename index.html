@@ -2,7 +2,7 @@
 <html lang='es'>
 <head>
 <meta charset='UTF-8'>
-<meta name='viewport' content='width=device-width, initial-scale=1'>
+<meta name='viewport' content='width=device-width, initial-scale=1, viewport-fit=cover'>
 <title>VerbPlay · Practica verbos</title>
 <script>try{var d=document.documentElement;d.dataset.theme=localStorage.vp_theme||'light';d.style.fontSize=(localStorage.vp_fs||17)+'px'}catch(e){}</script>
 <link rel='stylesheet' href='css/base.css'>
@@ -11,11 +11,21 @@
 <link rel='stylesheet' href='css/tips.css'>
 <link rel='stylesheet' href='css/admin.css'>
 <link rel='stylesheet' href='css/theme.css'>
+<link rel='stylesheet' href='css/mobile.css'>
 </head>
 <body>
 <header>
 <div id='logo'>🔤 VerbPlay</div>
-<div class='row'><button class='sec' id='btnTheme' title='Cambiar tema' aria-label='Cambiar tema'>🌙</button><button class='sec' id='fsDown' title='Letra más pequeña' aria-label='Letra más pequeña'>A−</button><button class='sec' id='fsUp' title='Letra más grande' aria-label='Letra más grande'>A+</button><span class='pill' id='who'></span><span class='pill' id='pts'>⭐ 0</span><button class='sec' id='btnOut' style='display:none;padding:6px 12px'>Salir</button></div>
+<div class='hdr-tools'>
+<div class='fsgrp' role='group' aria-label='Tamaño de letra'><button class='sec' id='fsDown' title='Letra más pequeña' aria-label='Letra más pequeña'>A−</button><button class='sec' id='fsUp' title='Letra más grande' aria-label='Letra más grande'>A+</button></div>
+<button class='avatar' id='btnAcc' aria-label='Mi cuenta' aria-haspopup='true' aria-expanded='false' aria-controls='acct' hidden></button>
+</div>
+<div class='acct' id='acct' hidden>
+<div class='acct-id'><span class='mut'>Sesión iniciada como</span><b id='who'></b></div>
+<div class='acct-pts'><div class='row between'><b>Mis puntos</b><span class='pill' id='pts'>⭐ 0</span></div><ul id='ptsList'></ul></div>
+<button class='sec' id='btnTheme' type='button'>🌙 Modo oscuro</button>
+<button class='bad' id='btnOut' type='button'>Cerrar sesión</button>
+</div>
 </header>
 <main>
 

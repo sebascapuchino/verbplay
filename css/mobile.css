@@ -1,0 +1,48 @@
+/* VerbPlay · Fase 15: móvil estable. Se carga al final.
+   Objetivo: nada se mueve al tocar, sin zoom por doble toque, sin desplazamiento lateral, y un solo control de tamaño de letra. */
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior-x:none}
+body{overflow-x:hidden;min-height:100vh;min-height:100dvh;overflow-wrap:break-word;-webkit-tap-highlight-color:transparent}
+*{touch-action:manipulation}
+img,svg,video,canvas{max-width:100%;height:auto}
+button,.mode,.folder,.tn,.seg,.letters,header,#logo{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,select,textarea{font-size:max(16px,1.05rem)}
+button:active{filter:brightness(.92)}
+
+/* En pantallas táctiles no hay «hover»: así nada salta ni se queda levantado después de tocar */
+@media (hover:none){button:hover,.mode:hover,.folder:hover{transform:none;filter:none}}
+
+/* Encabezado: logo, tamaño de letra y botón de cuenta */
+header{padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 10px max(14px,env(safe-area-inset-left));gap:10px}
+#logo{font-size:clamp(1.05rem,4.6vw,1.3rem);white-space:nowrap}
+.hdr-tools{display:flex;align-items:center;gap:8px}
+.fsgrp{display:flex;gap:6px}
+#fsDown,#fsUp{min-width:44px;min-height:44px;padding:0;font-size:1rem;border-radius:14px}
+button.avatar{width:44px;height:44px;min-width:44px;padding:0;border-radius:50%;display:grid;place-items:center;font-size:1rem;font-weight:800;letter-spacing:.02em;background:var(--acc);color:#fff;box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--acc)}
+.acct{position:absolute;top:calc(100% + 6px);right:max(12px,env(safe-area-inset-right));width:min(330px,calc(100vw - 24px));max-height:calc(100vh - 90px);max-height:calc(100dvh - 90px);overflow:auto;display:grid;gap:12px;padding:16px;border-radius:20px;background:var(--card);color:var(--txt);box-shadow:var(--sh),0 0 0 1px var(--line);z-index:30}
+.acct b{overflow-wrap:anywhere}
+.acct-id{display:grid;gap:2px}
+.acct-pts{display:grid;gap:8px;background:var(--inset);border-radius:14px;padding:12px 14px}
+.acct ul{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:.9rem}
+.acct li{display:flex;justify-content:space-between;gap:10px}
+.acct li b{color:var(--okt)}
+.acct button{width:100%;padding:13px 16px}
+
+/* Estructura estable en móvil */
+main{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right));padding-bottom:max(24px,env(safe-area-inset-bottom))}
+.modal .card{max-height:90vh;max-height:90dvh}
+.toast{bottom:max(20px,env(safe-area-inset-bottom));max-width:calc(100vw - 32px);text-align:center}
+.card,.row>*{min-width:0}
+
+@media(max-width:520px){
+  .card{padding:18px;border-radius:20px}
+  #sMenu>.row.between{display:grid;gap:10px}
+  #sMenu>.row.between>.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  #sMenu>.row.between>.row>button{padding:12px 8px;font-size:.95rem}
+  #sMenu>.row.between>.row>button:last-child:nth-child(odd){grid-column:1/-1}
+  .row:has(#poolSel){display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:center}
+  #poolSel,#levelSel{max-width:none!important}
+  .seg{display:flex;width:100%}.seg button{flex:1 1 auto;padding:10px 8px}
+  .tbtns{gap:24px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

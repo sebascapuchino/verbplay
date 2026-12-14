@@ -1,4 +1,5 @@
 // Tema de lectura: claro u oscuro y tamaño de letra. Se guarda en el dispositivo.
+// El tamaño se controla solo con la letra base de la página; el navegador no la vuelve a ampliar por su cuenta.
 const SIZES = [15, 17, 19, 21, 24];
 const get = (k, d) => { try { return localStorage[k] || d; } catch (e) { return d; } };
 const put = (k, v) => { try { localStorage[k] = v; } catch (e) { /* sin almacenamiento */ } };
@@ -16,7 +17,7 @@ export function initTheme() {
   const idx = () => { const i = SIZES.indexOf(+get('vp_fs', 17)); return i < 0 ? 1 : i; };
   const paint = () => {
     const dark = document.documentElement.dataset.theme === 'dark';
-    btn.textContent = dark ? '☀️' : '🌙';
+    btn.textContent = dark ? '☀️ Modo claro' : '🌙 Modo oscuro';
     btn.title = dark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro';
     dn.disabled = idx() <= 0;
     up.disabled = idx() >= SIZES.length - 1;
