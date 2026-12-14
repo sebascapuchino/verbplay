@@ -3,6 +3,7 @@ import {state} from '../core/state.js';
 import {track, flush} from '../core/stats.js';
 import {verbForms} from '../grammar/conjugator.js';
 import {IRR_EN} from '../data/irregulars.js';
+import {levelOf, LEVEL_NAME, LEVEL_HELP} from '../data/levels.js';
 import {screen} from './screens.js';
 
 const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
@@ -23,7 +24,7 @@ function catalog() {
     }
     const regular = en === 'lie' || (!special && !Object.hasOwn(IRR_EN,en));
     const type = special && !['be','get'].includes(en) ? 'Variantes' : regular ? 'Regular' : 'Irregular';
-    map.set(en,{en,f,type,es:new Set([w.es])});
+    map.set(en,{en,f,type,level:levelOf(w),es:new Set([w.es])});
   }
   return [...map.values()].sort((a,b)=>a.en.localeCompare(b.en,'en'));
 }
@@ -44,13 +45,16 @@ export function initVerbs() {
   let deck=[], seen=new Set(), i=0, quiz=[], q=0, correct=0;
   const home = () => {
     const all=catalog();
-    body.innerHTML=`<div class='card'><h3>Prepara tu mazo</h3><p class='mut'>${all.length} verbos de una palabra, sin duplicados. El conteo usa el catálogo cargado.</p><div class='row'><label>Tarjetas <select id='vbNum'><option>5</option><option>10</option><option>20</option><option value='all'>Todas</option></select></label><label>Orden <select id='vbOrder'><option value='random'>Aleatorio</option><option value='az'>Alfabético</option><option value='mixed'>Mixto (alterna tipos)</option></select></label><label>Tipo <select id='vbType'><option value=''>Todos</option><option>Regular</option><option>Irregular</option><option>Variantes</option></select></label><label>Inicial en inglés <select id='vbLetter'></select></label></div><p data-count role='status'></p><button data-start>Empezar repaso</button></div>`;
-    const pick=id=>body.querySelector('#vb'+id), type=pick('Type'), letter=pick('Letter'), start=body.querySelector('[data-start]');
-    const filtered=()=>all.filter(v=>!type.value||v.type===type.value);
+    body.innerHTML=`<div class='card'><h3>Prepara tu mazo</h3><p class='mut'>${all.length} verbos de una palabra, sin duplicados. El conteo usa el catálogo cargado.</p><div class='row'><label>Tarjetas <select id='vbNum'><option>5</option><option>10</option><option>20</option><option value='all'>Todas</option></select></label><label>Orden <select id='vbOrder'><option value='random'>Aleatorio</option><option value='az'>Alfabético</option><option value='mixed'>Mixto (alterna tipos)</option></select></label><label>Tipo <select id='vbType'><option value=''>Todos</option><option>Regular</option><option>Irregular</option><option>Variantes</option></select></label><label>Nivel de uso <select id='vbLevel'><option value=''>Todos los niveles</option><option value='easy'>${LEVEL_HELP.easy}</option><option value='mid'>${LEVEL_HELP.mid}</option><option value='hard'>${LEVEL_HELP.hard}</option></select></label><label>Inicial en inglés <select id='vbLetter'></select></label></div><p data-count role='status'></p><button data-start>Empezar repaso</button></div>`;
+    const pick=id=>body.querySelector('#vb'+id), type=pick('Type'), level=pick('Level'), letter=pick('Letter'), start=body.querySelector('[data-start]');
+    level.value=state.level;
+    const filtered=()=>all.filter(v=>(!type.value||v.type===type.value)&&(!level.value||v.level===level.value));
     const selected=()=>filtered().filter(v=>!letter.value||v.en[0]===letter.value.toLowerCase());
     const count=()=>{ const n=selected().length; body.querySelector('[data-count]').textContent=`${n} disponibles · ${Math.min(n,pick('Num').value==='all'?n:+pick('Num').value)} en este mazo`; start.disabled=!n; };
     function updateLetters(){const old=letter.value, list=filtered(); letter.innerHTML=`<option value=''>Todas (${list.length})</option>`+[...letters].map(l=>`<option value='${l}'>${l} (${list.filter(v=>v.en[0]===l.toLowerCase()).length})</option>`).join(''); letter.value=old; count();}
-    type.onchange=updateLetters; letter.onchange=pick('Num').onchange=count; updateLetters();
+    type.onchange=updateLetters; letter.onchange=pick('Num').onchange=count;
+    level.onchange=()=>{state.level=level.value;localStorage.vp_level=state.level;updateLetters();};
+    updateLetters();
     start.onclick=()=>{
       const src=selected(), order=pick('Order').value, n=pick('Num').value;
       if(order==='mixed') {const bins=['Regular','Irregular','Variantes'].map(t=>shuffle(src.filter(v=>v.type===t))); deck=[]; while(bins.some(b=>b.length)) for(const b of bins) if(b.length) deck.push(b.pop());}
@@ -61,7 +65,7 @@ export function initVerbs() {
   };
   function card(){
     const v=deck[i]; seen.add(i);
-    body.innerHTML=`<article class='ficha' data-card style='touch-action:pan-y'><div class='fh'><div><h3 style='font-size:clamp(1.7rem,6vw,2.8rem)'>${esc(v.en)}</h3><small>${esc([...v.es].join(' / '))} · ${v.type}</small></div></div><div class='fbody'><p class='mut'>Ficha ${i+1} de ${deck.length}</p><div class='row'>${Object.entries(labels).map(([k,l])=>`<div class='ex'><small>${l}</small><strong>${esc(v.f[k])}</strong></div>`).join('')}</div><p>${esc(note(v))}</p></div></article><p class='mut'>Desliza a la izquierda para avanzar o a la derecha para volver.</p><div class='row'><button class='sec' data-prev ${i===0?'disabled':''}>Anterior</button><button data-next ${i+1===deck.length?'disabled':''}>Siguiente</button><button class='sec' data-quiz>Mini prueba (${seen.size} vistas)</button><button class='sec' data-home>Cambiar mazo</button></div>`;
+    body.innerHTML=`<article class='ficha' data-card style='touch-action:pan-y'><div class='fh'><div><h3 style='font-size:clamp(1.7rem,6vw,2.8rem)'>${esc(v.en)}</h3><small>${esc([...v.es].join(' / '))} · ${v.type} · ${LEVEL_NAME[v.level]}</small></div></div><div class='fbody'><p class='mut'>Ficha ${i+1} de ${deck.length}</p><div class='row'>${Object.entries(labels).map(([k,l])=>`<div class='ex'><small>${l}</small><strong>${esc(v.f[k])}</strong></div>`).join('')}</div><p>${esc(note(v))}</p></div></article><p class='mut'>Desliza a la izquierda para avanzar o a la derecha para volver.</p><div class='row'><button class='sec' data-prev ${i===0?'disabled':''}>Anterior</button><button data-next ${i+1===deck.length?'disabled':''}>Siguiente</button><button class='sec' data-quiz>Mini prueba (${seen.size} vistas)</button><button class='sec' data-home>Cambiar mazo</button></div>`;
     const c=body.querySelector('[data-card]'); let x,y,p;
     const step=d=>{if(deck[i+d]){i+=d;card();}};
     c.onpointerdown=e=>{if(!e.isPrimary||e.button!==0)return; x=e.clientX;y=e.clientY;p=e.pointerId;c.setPointerCapture(p);};

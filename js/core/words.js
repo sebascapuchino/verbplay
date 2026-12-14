@@ -4,6 +4,7 @@ import {FB, db, fs, ensureAuth} from './firebase.js';
 import {SEED} from '../data/seed.js';
 import {DEFAULT_AREAS} from '../data/areas.js';
 import {DEFAULT_FORMS} from '../data/forms.js';
+import {levelOf} from '../data/levels.js';
 import {DEFAULT_ENABLED} from '../grammar/tenses.js';
 
 export const mergeBy = (base, saved) => [...base.map(d => ({...d, ...((saved || []).find(s => s.key === d.key) || {})})), ...(saved || []).filter(s => !base.some(d => d.key === s.key))];
@@ -11,8 +12,10 @@ export const areaOf = k => (state.cfg.areas || []).find(a => a.key === k);
 export const areaLabel = k => { const a = areaOf(k); return a ? `${a.emoji || '🗂'} ${a.label}` : (k || 'General'); };
 export const areaOptions = sel => `<option value=''>📘 General (sin carpeta)</option>` + (state.cfg.areas || []).map(a => `<option value='${esc(a.key)}' ${a.key === sel ? 'selected' : ''}>${esc(a.emoji || '🗂')} ${esc(a.label)}</option>`).join('');
 
-// Palabras según la carpeta elegida en «Practicar con».
-export const pool = () => state.pool === 'all' ? state.words : state.pool === 'general' ? state.words.filter(w => !w.area) : state.words.filter(w => w.area === state.pool);
+// Palabras según la carpeta elegida en «Practicar con» (sin filtrar por nivel).
+export const basePool = () => state.pool === 'all' ? state.words : state.pool === 'general' ? state.words.filter(w => !w.area) : state.words.filter(w => w.area === state.pool);
+// Palabras de la carpeta y del nivel de uso elegidos: es la lista que usan todos los juegos.
+export const pool = () => state.level ? basePool().filter(w => levelOf(w) === state.level) : basePool();
 
 // Elige hasta n palabras sin repetir español ni inglés.
 export function uniq(arr, n) {

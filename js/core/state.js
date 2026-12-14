@@ -5,6 +5,7 @@ export const state = {
   words: [],
   cfg: {rounds: 10, rushMax: 30, forms: [], areas: [], enabledTenses: null},
   pool: localStorage.vp_pool || 'general',
+  level: localStorage.vp_level || '',
   curW: null,
   current: null,
   timers: [],
