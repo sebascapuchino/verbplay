@@ -10,6 +10,7 @@ export const GAMES = [
   {k: 'rush', group: 'Vocabulario', e: '⏱️', t: 'Contra el reloj', d: 'Sale una letra: escribe 3 verbos con ella', load: () => import('./rush.js')},
   {k: 'conjugate', group: 'Gramática', e: '🔧', t: 'Conjugador', d: 'Escribe la oración según el tiempo y el sujeto', load: () => import('./conjugate.js')},
   {k: 'formula', group: 'Gramática', e: '🧩', t: 'Arma la oración', d: 'Ordena las palabras siguiendo la fórmula', load: () => import('./formula.js')},
+  {k: 'formulas', group: 'Gramática', e: '📐', t: 'Fórmula del tiempo', d: 'Arma la fórmula (S + auxiliar + verbo) de cada tiempo', load: () => import('./formulas.js')},
   {k: 'aux', group: 'Gramática', e: '🔀', t: 'Auxiliares y to be', d: 'Do, does, did, am, is, are, was, were, will...', load: () => import('./aux.js')},
   {k: 'spot', group: 'Gramática', e: '✅', t: '¿Cuál es correcta?', d: 'Elige la oración bien escrita entre 3', load: () => import('./spot.js')},
   {k: 'routes', group: 'Rutas', e: '🗺️', t: 'Rutas de un día', d: 'Sigue un día narrado y completa cada escena', load: () => import('./route.js')}
