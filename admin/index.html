@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang='es'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1, viewport-fit=cover'>
+<meta name='robots' content='noindex,nofollow'>
+<title>VerbPlay · Acceso de profesores</title>
+<script>try{var d=document.documentElement;d.dataset.theme=localStorage.vp_theme||'light';d.style.fontSize=(localStorage.vp_fs||17)+'px'}catch(e){}</script>
+<link rel='stylesheet' href='../css/base.css'>
+<link rel='stylesheet' href='../css/games.css'>
+<link rel='stylesheet' href='../css/grammar.css'>
+<link rel='stylesheet' href='../css/tips.css'>
+<link rel='stylesheet' href='../css/admin.css'>
+<link rel='stylesheet' href='../css/analytics.css'>
+<link rel='stylesheet' href='../css/theme.css'>
+<link rel='stylesheet' href='../css/mobile.css'>
+<link rel='stylesheet' href='../css/access.css'>
+</head>
+<body>
+<header>
+<div id='logo'>🔤 VerbPlay · Profesores</div>
+<div class='hdr-tools'><a class='backlink' href='../'>← Ir a la app</a></div>
+</header>
+<main>
+<section class='screen on'><div class='card'>
+<h1>🔐 Acceso de profesores</h1>
+<p class='mut'>Entra con el correo y la contraseña que te asignó el administrador. Aquí no se crean cuentas.</p>
+<label for='adEmail'>Correo</label>
+<input id='adEmail' type='email' autocomplete='username' autocapitalize='off'>
+<label for='adPass'>Contraseña</label>
+<input id='adPass' type='password' autocomplete='current-password'>
+<div class='msg e' id='adMsg' role='status'></div>
+<div class='row' style='margin-top:12px'><button id='adGo'>Entrar</button></div>
+</div></section>
+</main>
+<footer class='credits'>Herramienta realizada por <a href='https://www.instagram.com/sebasbang_/' target='_blank' rel='noopener noreferrer'>@sebasbang_</a><br>Estudio creativo <b>panwich.io</b></footer>
+
+<div class='modal' id='mEdit'><div class='card'>
+<h3>✏️ Editar palabra</h3>
+<input id='edEs' placeholder='Español'><div style='height:8px'></div>
+<input id='edEn' placeholder='Inglés'><div style='height:8px'></div>
+<select id='edArea'></select>
+<div id='edForms' style='margin-top:10px'></div>
+<div class='msg' id='edMsg'></div>
+<div class='row' style='margin-top:12px'><button id='edSave'>Guardar</button><button class='sec' data-close='mEdit'>Cancelar</button></div>
+</div></div>
+
+<div class='modal' id='mPass'><div class='card'>
+<h3>🔑 Cambiar contraseña</h3>
+<label for='pwCur'>Contraseña actual</label>
+<input id='pwCur' type='password' autocomplete='current-password'>
+<label for='pwNew'>Contraseña nueva (mínimo 8 caracteres)</label>
+<input id='pwNew' type='password' autocomplete='new-password'>
+<label for='pwNew2'>Repite la contraseña nueva</label>
+<input id='pwNew2' type='password' autocomplete='new-password'>
+<div class='msg e' id='pwMsg' role='status'></div>
+<div class='row' style='margin-top:12px'><button id='pwSave'>Guardar contraseña</button><button class='sec' data-close='mPass'>Cerrar</button></div>
+</div></div>
+
+<div id='admin'>
+<div class='row between' style='margin-bottom:12px'><h2>🛠 Panel de administración</h2>
+<div class='row'><button class='sec' id='adRefresh'>Actualizar</button><button class='sec' id='adPassBtn'>🔑 Contraseña</button><button class='bad' id='adOut'>Cerrar sesión admin</button></div></div>
+<div class='row' style='margin-bottom:12px'>
+<button id='tabU'>Usuarios</button><button class='sec' id='tabN'>📊 Análisis</button><button class='sec' id='tabW'>Palabras</button><button class='sec' id='tabR'>Errores</button><button class='sec' id='tabA'>Áreas</button><button class='sec' id='tabF'>Formas</button><button class='sec' id='tabG'>Gramática</button><button class='sec' id='tabS'>Ajustes</button>
+<input id='adSearch' placeholder='Buscar...' style='max-width:200px'><button class='sec' id='adCsv'>Exportar CSV</button>
+</div>
+<div class='card tw' id='adBody'></div>
+</div>
+<div class='toast' id='toast'></div>
+
+<script type='module' src='../js/admin/page.js'></script>
+</body>
+</html>

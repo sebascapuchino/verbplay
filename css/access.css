@@ -1,0 +1,7 @@
+/* VerbPlay · Fase 17: código de acceso, créditos y página de profesores */
+label{display:block;margin:10px 0 4px;font-weight:600}
+#inCode,.codeTxt{text-transform:uppercase;letter-spacing:.14em;font-variant-numeric:tabular-nums}
+.big.codeTxt{text-align:center;font-size:2.4rem;margin:16px 0;color:var(--acct)}
+.credits{text-align:center;color:var(--mut);font-size:.9rem;line-height:1.7;padding:22px 16px max(22px,env(safe-area-inset-bottom))}
+.credits a{color:var(--acct);font-weight:700}
+.backlink{color:var(--acct);font-weight:600;text-decoration:none;padding:12px 4px;display:inline-block}

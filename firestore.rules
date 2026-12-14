@@ -17,11 +17,27 @@ service cloud.firestore {
       allow get: if signed();
       allow list: if isAdmin();
       allow create: if signed() && request.resource.data.points == 0;
-      // El jugador solo puede cambiar estos campos (stats = contadores de práctica) y sus puntos solo pueden subir.
+      // El jugador solo puede cambiar estos campos (stats = contadores de práctica; code = código de acceso, que se fija una sola vez)
+      // y sus puntos solo pueden subir.
       allow update: if isAdmin() || (signed()
         && request.resource.data.diff(resource.data).affectedKeys()
-             .hasOnly(['points', 'sessions', 'lastSeen', 'devices', 'multiDevice', 'stats'])
-        && request.resource.data.points >= resource.data.points);
+             .hasOnly(['points', 'sessions', 'lastSeen', 'devices', 'multiDevice', 'stats', 'code'])
+        && request.resource.data.points >= resource.data.points
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['code'])
+            || !('code' in resource.data)));
+      allow delete: if isAdmin();
+    }
+
+    // Códigos de acceso (ej. J47P29). Solo se puede crear un código que no existe: así ninguno se repite.
+    // Se puede consultar un código concreto, pero no listarlos. Nadie los modifica; solo el admin los borra.
+    match /codes/{code} {
+      allow get: if signed();
+      allow list: if isAdmin();
+      allow create: if signed()
+        && code.matches('[A-Z][0-9]{2}[A-Z][0-9]{2}')
+        && request.resource.data.keys().hasOnly(['userId', 'createdAt'])
+        && request.resource.data.userId is string;
+      allow update: if false;
       allow delete: if isAdmin();
     }
 

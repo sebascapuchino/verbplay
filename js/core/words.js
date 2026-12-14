@@ -5,7 +5,7 @@ import {SEED} from '../data/seed.js';
 import {DEFAULT_AREAS} from '../data/areas.js';
 import {DEFAULT_FORMS} from '../data/forms.js';
 import {levelOf} from '../data/levels.js';
-import {DEFAULT_ENABLED} from '../grammar/tenses.js';
+import {EVALUATED, TENSES_REV} from '../grammar/evaluated.js';
 
 export const mergeBy = (base, saved) => [...base.map(d => ({...d, ...((saved || []).find(s => s.key === d.key) || {})})), ...(saved || []).filter(s => !base.some(d => d.key === s.key))];
 export const areaOf = k => (state.cfg.areas || []).find(a => a.key === k);
@@ -39,7 +39,7 @@ export async function loadWords() {
   }
   const c = state.cfg;
   c.forms = mergeBy(DEFAULT_FORMS, c.forms); c.areas = mergeBy(DEFAULT_AREAS, c.areas);
-  if (!Array.isArray(c.enabledTenses)) c.enabledTenses = [...DEFAULT_ENABLED];
+  if (!Array.isArray(c.enabledTenses) || c.tensesRev !== TENSES_REV) c.enabledTenses = [...EVALUATED];
   const seen = new Set();
   state.words = [...dbList, ...extra, ...SEED].filter(w => { const k = clean(w.en); if (seen.has(k)) return false; seen.add(k); return true; });
   document.dispatchEvent(new Event('vp:words'));

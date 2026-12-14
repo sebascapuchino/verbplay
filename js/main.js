@@ -16,4 +16,3 @@ document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => closeMo
 initTheme(); initAccount(); initStats();
 initMenu(); initDictionary(); initGrammar(); initTips(); initAddWord(); initReport(); initVerbs();
 loadWords().then(initLogin);
-import('./admin/gate.js').then(m => m.initGate()).catch(() => console.info('Panel admin no disponible todavía.'));

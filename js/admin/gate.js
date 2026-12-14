@@ -1,9 +1,8 @@
-import {$, openModal, closeModal} from '../core/utils.js';
-import {FB, auth, db, fs, signInWithEmailAndPassword, signOut} from '../core/firebase.js';
+import {auth, db, fs, signOut} from '../core/firebase.js';
 
-// Acceso secreto: 5 clics rápidos (menos de 3 segundos) sobre el logo abren el login de admin.
-// Se entra con correo y contraseña; el permiso lo dan las reglas de Firestore (lista de UIDs en firestore.rules).
-const ERR = {
+// Apoyo del acceso de profesores (página /admin/). El acceso secreto por toques en el logo ya no existe.
+// El permiso lo dan las reglas de Firestore (lista de UIDs en firestore.rules).
+export const ERR = {
   'auth/invalid-credential': 'Correo o contraseña incorrectos.',
   'auth/invalid-email': 'El correo no tiene un formato válido.',
   'auth/user-not-found': 'No existe un usuario con ese correo en Authentication.',
@@ -13,35 +12,20 @@ const ERR = {
   'auth/unauthorized-domain': 'Dominio no autorizado: añádelo en Authentication > Settings > Authorized domains.',
   'auth/too-many-requests': 'Demasiados intentos. Espera unos minutos.',
   'auth/network-request-failed': 'Sin conexión con Firebase.',
+  'auth/weak-password': 'La contraseña nueva es muy débil. Usa al menos 8 caracteres.',
+  'auth/requires-recent-login': 'Vuelve a entrar y repite el cambio de contraseña.',
   'unavailable': 'Firestore no responde. Revisa que la base de datos esté creada.'
 };
-const why = (e, d) => ERR[e && e.code] || (d + ' (' + ((e && (e.code || e.message)) || 'error') + ')');
+export const why = (e, d) => ERR[e && e.code] || (d + ' (' + ((e && (e.code || e.message)) || 'error') + ')');
 
-export function initGate() {
-  let clicks = [];
-  $('#logo').onclick = () => {
-    const now = Date.now();
-    clicks = clicks.filter(t => now - t < 3000); clicks.push(now);
-    if (clicks.length >= 5) { clicks = []; $('#adMsg').textContent = ''; openModal('mAdmin'); }
-  };
-  $('#adGo').onclick = async () => {
-    const m = $('#adMsg'); m.textContent = '';
-    if (!FB) { m.textContent = 'Configura Firebase primero (js/config/firebase-config.js).'; return; }
-    let cr;
-    try { cr = await signInWithEmailAndPassword(auth, $('#adEmail').value.trim(), $('#adPass').value); }
-    catch (e) { console.warn(e); m.textContent = why(e, 'No se pudo iniciar sesión'); return; }
-    try { await fs.getDocs(fs.query(fs.collection(db, 'users'), fs.limit(1))); }
-    catch (e) {
-      console.warn(e);
-      const uid = cr.user.uid;
-      await signOut(auth);
-      m.textContent = e.code === 'permission-denied'
-        ? 'Entraste, pero esta cuenta no tiene permiso de admin (o las reglas aún no están publicadas). Tu UID es ' + uid + ': agrégalo en adminUids() de firestore.rules y publícalas.'
-        : why(e, 'No se pudo verificar el permiso de admin');
-      return;
-    }
-    closeModal('mAdmin'); $('#adPass').value = '';
-    try { const mod = await import('./admin.js'); await mod.openAdmin(); }
-    catch (e) { console.error(e); $('#adMsg').textContent = 'No se pudo abrir el panel: ' + (e.message || e); openModal('mAdmin'); }
-  };
+// Comprueba que la cuenta sea de profesor. Devuelve '' si lo es, o el mensaje de error (y cierra la sesión).
+export async function checkAdmin(user) {
+  try { await fs.getDocs(fs.query(fs.collection(db, 'users'), fs.limit(1))); return ''; }
+  catch (e) {
+    console.warn(e);
+    try { await signOut(auth); } catch (err) { console.warn(err); }
+    return e.code === 'permission-denied'
+      ? 'Entraste, pero esta cuenta no tiene permiso de admin (o las reglas aún no están publicadas). Tu UID es ' + user.uid + ': agrégalo en adminUids() de firestore.rules y publícalas.'
+      : why(e, 'No se pudo verificar el permiso de admin');
+  }
 }

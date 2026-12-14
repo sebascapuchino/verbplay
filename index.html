@@ -12,6 +12,7 @@
 <link rel='stylesheet' href='css/admin.css'>
 <link rel='stylesheet' href='css/theme.css'>
 <link rel='stylesheet' href='css/mobile.css'>
+<link rel='stylesheet' href='css/access.css'>
 </head>
 <body>
 <header>
@@ -22,6 +23,7 @@
 </div>
 <div class='acct' id='acct' hidden>
 <div class='acct-id'><span class='mut'>Sesión iniciada como</span><b id='who'></b></div>
+<div class='acct-id'><span class='mut'>Mi código de acceso</span><b id='myCode' class='codeTxt'>—</b></div>
 <div class='acct-pts'><div class='row between'><b>Mis puntos</b><span class='pill' id='pts'>⭐ 0</span></div><ul id='ptsList'></ul></div>
 <button class='sec' id='btnTheme' type='button'>🌙 Modo oscuro</button>
 <button class='bad' id='btnOut' type='button'>Cerrar sesión</button>
@@ -31,11 +33,16 @@
 
 <section class='screen on' id='sLogin'><div class='card'>
 <h1>¡Bienvenido! 👋</h1>
-<p class='mut'>Escribe tu nombre y apellido para empezar a practicar verbos en inglés y español.</p>
+<p class='mut'>Escribe tu nombre y apellido para empezar a practicar verbos en inglés y español, o entra con tu código.</p>
 <input id='inName' placeholder='Nombre y apellido' autocomplete='off' list='dlNames' maxlength='60'>
 <datalist id='dlNames'></datalist>
-<div class='msg e' id='loginMsg'></div>
-<div class='row' style='margin-top:12px'><button id='btnStart'>Empezar a jugar</button></div>
+<div class='msg e' id='loginMsg' role='status'></div>
+<div class='row' style='margin-top:12px'><button id='btnStart'>Empezar a jugar</button><button class='sec' id='btnHaveCode' type='button'>🔑 Código</button></div>
+<div id='codeBox' hidden style='margin-top:14px'>
+<label for='inCode'>Tu código de acceso</label>
+<input id='inCode' placeholder='Ej. J47P29' maxlength='8' autocomplete='off' autocapitalize='characters' spellcheck='false'>
+<div class='row' style='margin-top:12px'><button id='btnCode' type='button'>Entrar con código</button></div>
+</div>
 </div></section>
 
 <section class='screen' id='sMenu'>
@@ -75,6 +82,7 @@
 <div class='row' style='justify-content:flex-end;margin-top:6px'><button class='ghost' id='btnErr' title='Reportar un error'>⚑ Reportar error</button></div>
 </section>
 </main>
+<footer class='credits'>Herramienta realizada por <a href='https://www.instagram.com/sebasbang_/' target='_blank' rel='noopener noreferrer'>@sebasbang_</a><br>Estudio creativo <b>panwich.io</b></footer>
 
 <div class='modal' id='mAdd'><div class='card'>
 <h3>Agregar palabra</h3>
@@ -96,16 +104,15 @@
 
 <div class='modal' id='mDev'><div class='card'>
 <h3>Este nombre ya existe</h3>
-<p>Ya hay un perfil con este nombre registrado en otro dispositivo. ¿Eres tú jugando desde un dispositivo nuevo?</p>
+<p>Ya hay un perfil con este nombre registrado en otro dispositivo. ¿Eres tú jugando desde un dispositivo nuevo? También puedes entrar con tu código.</p>
 <div class='row'><button id='devYes'>Sí, soy yo</button><button class='sec' data-close='mDev'>No</button></div>
 </div></div>
 
-<div class='modal' id='mAdmin'><div class='card'>
-<h3>🔐 Acceso</h3>
-<input id='adEmail' type='email' placeholder='Correo'><div style='height:8px'></div>
-<input id='adPass' type='password' placeholder='Contraseña'>
-<div class='msg e' id='adMsg'></div>
-<div class='row' style='margin-top:12px'><button id='adGo'>Entrar</button><button class='sec' data-close='mAdmin'>Cancelar</button></div>
+<div class='modal' id='mCode'><div class='card'>
+<h3>🔑 Tu código de acceso</h3>
+<p>Guárdalo: con él abres tu perfil en otro dispositivo sin escribir tu nombre. Siempre lo ves en el menú de tu cuenta.</p>
+<div class='big codeTxt' id='codeBig'></div>
+<div class='row center'><button data-close='mCode'>Entendido</button></div>
 </div></div>
 
 <div class='modal' id='mEdit'><div class='card'>
