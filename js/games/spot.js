@@ -1,11 +1,12 @@
 import {esc, shuffle, cap} from '../core/utils.js';
-import {state, addT} from '../core/state.js';
+import {state} from '../core/state.js';
 import {track} from '../core/stats.js';
+import {record, gid} from '../core/mastery.js';
 import {verbForms} from '../grammar/conjugator.js';
 import {is3} from '../grammar/tenses.js';
 import {MODE_LABEL} from './g-common.js';
 import {pickRound} from './g-round.js';
-import {G, info, progress, endGame} from './engine.js';
+import {G, info, progress, endGame, afterAnswer} from './engine.js';
 
 // Cambios que siempre producen un error (en el mismo tiempo, el auxiliar correcto es único).
 const ALT = {am: ['is', 'are'], is: ['are', 'am'], are: ['is', 'am'], was: ['were'], were: ['was'], do: ['does'], does: ['do'], have: ['has'], has: ['have']};
@@ -56,11 +57,13 @@ export function run() {
     G().innerHTML = progress(i, N) + `<div class='mut center'>${esc(q.t.name)} · ${MODE_LABEL[q.m]}</div><div class='big' style='font-size:1.3rem'>¿Cuál oración está bien escrita?</div>
       <div class='opts'>${opts.map(o => `<button data-o='${esc(o)}'>${esc(o)}</button>`).join('')}</div><div class='formula' id='fx' style='display:none'>${esc(q.t.formula[q.m])}</div>`;
     G().querySelectorAll('[data-o]').forEach(b => b.onclick = () => {
-      track(b.dataset.o === good, {tense: q.t.id, mode: q.m});
+      const hit = b.dataset.o === good;
+      track(hit, {tense: q.t.id, mode: q.m});
+      record(gid(q.t.id, q.m), hit);
       G().querySelectorAll('[data-o]').forEach(x => { x.disabled = true; if (x.dataset.o === good) x.classList.add('right'); });
-      if (b.dataset.o === good) { score += 10; ok++; } else b.classList.add('wrong');
+      if (hit) { score += 10; ok++; } else b.classList.add('wrong');
       document.getElementById('fx').style.display = 'block';
-      i++; addT(setTimeout(next, 2000));
+      i++; afterAnswer(hit, next, 2000, i >= N);
     });
   })();
 }

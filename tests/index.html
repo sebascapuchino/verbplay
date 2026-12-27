@@ -20,12 +20,14 @@ small{display:block;color:#7f1d1d;margin-top:6px;word-break:break-word}
 <div id='sum' class='sum'>Ejecutando…</div>
 <ul id='list'></ul>
 <script type='module'>
-import {cases} from './cases.js';
+import {cases as a} from './cases.js';
+import {cases as b} from './mastery-cases.js';
+const cases = [...a, ...b];
 const list = document.getElementById('list'), sum = document.getElementById('sum');
 let failed = 0;
 for (const [name, fn] of cases) {
   const li = document.createElement('li');
-  try { fn(); li.textContent = '✔ ' + name; }
+  try { await fn(); li.textContent = '✔ ' + name; }
   catch (e) { failed++; li.textContent = '✘ ' + name; const s = document.createElement('small'); s.textContent = e.message; li.append(s); }
   list.append(li);
 }

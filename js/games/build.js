@@ -1,8 +1,10 @@
 import {$, esc, shuffle} from '../core/utils.js';
-import {state, addT} from '../core/state.js';
+import {state} from '../core/state.js';
+import {track} from '../core/stats.js';
+import {record, cid, gid} from '../core/mastery.js';
 import {MODE_LABEL} from './g-common.js';
 import {pickRound, clue} from './g-round.js';
-import {G, info, progress, endGame} from './engine.js';
+import {G, info, progress, endGame, afterAnswer} from './engine.js';
 
 const low = w => w === 'I' ? 'I' : w.toLowerCase();
 
@@ -32,10 +34,12 @@ export function run() {
       if (chosen.length < target.length) { $('#bMsg').className = 'msg e'; $('#bMsg').textContent = 'Faltan palabras por colocar.'; return; }
       done = true;
       const good = chosen.map(t => t.w).join(' ') === target.join(' ');
+      track(good, {tense: q.t.id, mode: q.m});
+      record(gid(q.t.id, q.m), good); if (!q.be) record(cid(q.w.en), good);
       if (good) { score += 10; ok++; }
       $('#bMsg').className = 'msg ' + (good ? 'o' : 'e');
       $('#bMsg').textContent = good ? '¡Correcto!' : 'Correcta: ' + q.r.text;
-      i++; addT(setTimeout(next, good ? 1300 : 2600));
+      i++; afterAnswer(good, next, 1300, i >= N);
     };
   })();
 }

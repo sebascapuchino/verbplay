@@ -1,7 +1,8 @@
 import {$, esc, shuffle, rnd} from '../core/utils.js';
-import {state, addT} from '../core/state.js';
+import {state} from '../core/state.js';
 import {track} from '../core/stats.js';
-import {G, info, progress, endGame} from './engine.js';
+import {record, cid, gid} from '../core/mastery.js';
+import {G, info, progress, endGame, afterAnswer} from './engine.js';
 import {verbsPool, enabledTenses, MODE_LABEL} from './g-common.js';
 import {SUBJECTS, COMPLEMENTS, make} from '../grammar/tenses.js';
 import {base} from '../grammar/conjugator.js';
@@ -40,10 +41,11 @@ export function run() {
       done = true;
       const good = chosen.map(k => bank[k].x).join(' ') === words.join(' ');
       track(good, {tense: t.id, mode: m});
+      record(gid(t.id, m), good); if (w) record(cid(w.en), good);
       if (good) { score += 10; ok++; }
       $('#fMsg').className = 'msg center ' + (good ? 'o' : 'e');
       $('#fMsg').innerHTML = (good ? '¡Correcto! ' : 'Era: ') + `<b>${esc(sol.text)}</b>`;
-      i++; addT(setTimeout(next, good ? 1300 : 2400));
+      i++; afterAnswer(good, next, 1300, i >= N);
     };
   })();
 }

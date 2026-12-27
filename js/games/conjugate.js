@@ -1,7 +1,8 @@
 import {$, esc, rnd} from '../core/utils.js';
-import {state, addT} from '../core/state.js';
+import {state} from '../core/state.js';
 import {track} from '../core/stats.js';
-import {G, info, progress, endGame} from './engine.js';
+import {record, cid, gid} from '../core/mastery.js';
+import {G, info, progress, endGame, afterAnswer} from './engine.js';
 import {verbsPool, enabledTenses, MODE_LABEL} from './g-common.js';
 import {SUBJECTS, make} from '../grammar/tenses.js';
 import {base} from '../grammar/conjugator.js';
@@ -29,10 +30,11 @@ export function run() {
       if (inp.disabled) return; inp.disabled = true;
       const good = okSet.has(plain(inp.value));
       track(good, {tense: t.id, mode: m});
+      record(cid(w.en), good); record(gid(t.id, m), good);
       if (good) { score += 10; ok++; }
       $('#cMsg').className = 'msg ' + (good ? 'o' : 'e');
       $('#cMsg').innerHTML = (good ? '¡Correcto! ' : 'Era: ') + `<b>${esc(sol.text)}</b> <span class='mut'>(${esc(short)}) · ${esc(t.formula[m])}</span>`;
-      i++; addT(setTimeout(next, good ? 1600 : 2800));
+      i++; afterAnswer(good, next, 1600, i >= N);
     };
     $('#cGo').onclick = go; inp.onkeydown = e => { if (e.key === 'Enter') go(); };
   })();

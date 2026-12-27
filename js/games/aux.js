@@ -1,7 +1,8 @@
 import {esc, shuffle, rnd} from '../core/utils.js';
-import {state, addT} from '../core/state.js';
+import {state} from '../core/state.js';
 import {track} from '../core/stats.js';
-import {G, info, progress, endGame} from './engine.js';
+import {record, gid} from '../core/mastery.js';
+import {G, info, progress, endGame, afterAnswer} from './engine.js';
 import {verbsPool, enabledTenses, MODE_LABEL} from './g-common.js';
 import {SUBJECTS, COMPLEMENTS, make} from '../grammar/tenses.js';
 
@@ -36,10 +37,11 @@ export function run() {
     G().querySelectorAll('[data-o]').forEach(b => b.onclick = () => {
       const good = b.dataset.o === ans;
       track(good, {tense: t.id, mode: m});
+      record(gid(t.id, m), good);
       G().querySelectorAll('[data-o]').forEach(x => { x.disabled = true; if (x.dataset.o === ans) x.classList.add('right'); });
       if (good) { score += 10; ok++; } else b.classList.add('wrong');
       document.querySelector('#aMsg').innerHTML = `<b>${esc(sol.text)}</b> <span class='mut'>· ${esc(t.formula[m])}</span>`;
-      i++; addT(setTimeout(next, good ? 1500 : 2600));
+      i++; afterAnswer(good, next, 1500, i >= N);
     });
   })();
 }

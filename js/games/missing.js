@@ -1,7 +1,8 @@
 import {esc, shuffle} from '../core/utils.js';
-import {state, addT} from '../core/state.js';
+import {state} from '../core/state.js';
 import {pool, uniq} from '../core/words.js';
-import {G, info, progress, endGame} from './engine.js';
+import {record, wid} from '../core/mastery.js';
+import {G, info, progress, endGame, afterAnswer} from './engine.js';
 
 const ABC = 'abcdefghijklmnopqrstuvwxyz'.split(''), VOW = 'aeiou'.split('');
 export function run() {
@@ -14,11 +15,13 @@ export function run() {
     const others = ABC.filter(c => c !== right && !same.includes(c));
     const opts = shuffle([right, ...[...shuffle(same).slice(0, 3), ...shuffle(others)].slice(0, 4)]);
     info(`${i + 1}/${N} · ⭐${score}`);
-    G().innerHTML = progress(i, N) + `<div class='mut center'>Pista: ${esc(w.es)}</div><div class='big' style='letter-spacing:.2em'>${shown}</div><div class='opts five'>${opts.map(o => `<button data-o='${o}'>${o}</button>`).join('')}</div>`;
+    G().innerHTML = progress(i, N) + `<div class='mut center'>Pista: ${esc(w.es)}</div><div class='big' style='letter-spacing:.2em'>${shown}</div><div class='opts five'>${opts.map(o => `<button data-o='${o}'>${o}</button>`).join('')}</div><div class='msg center' id='mMsg'></div>`;
     G().querySelectorAll('[data-o]').forEach(b => b.onclick = () => {
+      const good = b.dataset.o === right;
+      record(wid(w), good);
       G().querySelectorAll('[data-o]').forEach(x => { x.disabled = true; if (x.dataset.o === right) x.classList.add('right'); });
-      if (b.dataset.o === right) { score += 10; ok++; } else b.classList.add('wrong');
-      i++; addT(setTimeout(next, 1000));
+      if (good) { score += 10; ok++; } else { b.classList.add('wrong'); const m = G().querySelector('#mMsg'); m.className = 'msg e center'; m.innerHTML = `Era: <b>${esc(word)}</b>`; }
+      i++; afterAnswer(good, next, 1000, i >= N);
     });
   })();
 }

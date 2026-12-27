@@ -1,6 +1,7 @@
 import {$, esc, shuffle, rnd} from '../core/utils.js';
 import {state, addT} from '../core/state.js';
 import {track} from '../core/stats.js';
+import {record, gid} from '../core/mastery.js';
 import {G, info, progress, endGame} from './engine.js';
 import {verbsPool, enabledTenses, MODE_LABEL} from './g-common.js';
 import {SUBJECTS, tenseById, make, is3} from '../grammar/tenses.js';
@@ -145,6 +146,7 @@ export function run() {
       done = true; clearInterval(timer);
       const good = k >= 0 && q.opts[k] === q.correct, bonus = good ? Math.min(5, Math.ceil(left / 4)) : 0;
       track(good, q.meta);
+      if (q.meta.tense && q.meta.mode) record(gid(q.meta.tense, q.meta.mode), good);
       if (good) { ok++; streak++; score += 10 + bonus; } else streak = 0;
       G().querySelectorAll('[data-k]').forEach(b => {
         b.disabled = true;

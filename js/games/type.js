@@ -1,7 +1,8 @@
 import {$, esc, clean} from '../core/utils.js';
-import {state, addT} from '../core/state.js';
+import {state} from '../core/state.js';
 import {pool, uniq, answers} from '../core/words.js';
-import {G, info, progress, endGame} from './engine.js';
+import {record, wid} from '../core/mastery.js';
+import {G, info, progress, endGame, afterAnswer} from './engine.js';
 
 export function run() {
   const qs = uniq(pool(), state.cfg.rounds), N = qs.length; let i = 0, score = 0, ok = 0;
@@ -15,9 +16,10 @@ export function run() {
     const go = () => {
       if (inp.disabled) return; inp.disabled = true;
       const good = okSet.has(clean(inp.value));
+      record(wid(w), good);
       if (good) { score += 10; ok++; }
       $('#tMsg').className = 'msg ' + (good ? 'o' : 'e'); $('#tMsg').textContent = good ? '¡Correcto!' : 'Era: ' + [...okSet].join(' / ');
-      i++; addT(setTimeout(next, 1100));
+      i++; afterAnswer(good, next, 1100, i >= N);
     };
     $('#tGo').onclick = go; inp.onkeydown = e => { if (e.key === 'Enter') go(); };
   })();
