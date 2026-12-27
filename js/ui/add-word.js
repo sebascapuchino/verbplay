@@ -16,6 +16,7 @@ function check() {
   return !dup;
 }
 
+// Las palabras nuevas quedan pendientes: no aparecen en los juegos hasta que el profesor las aprueba (panel > Palabras).
 export function initAddWord() {
   $('#btnAdd').onclick = () => {
     $('#addEs').value = ''; $('#addEn').value = ''; $('#addArea').innerHTML = areaOptions('');
@@ -25,13 +26,19 @@ export function initAddWord() {
   $('#addSave').onclick = async () => {
     const es = $('#addEs').value.trim(), en = $('#addEn').value.trim(), area = $('#addArea').value, m = $('#addMsg');
     if (!es || !en) { m.className = 'msg e'; m.textContent = 'Completa ambos campos.'; return; }
+    if (es.length > 60 || en.length > 60) { m.className = 'msg e'; m.textContent = 'Cada palabra puede tener hasta 60 caracteres.'; return; }
     if (!check()) return;
     try {
       const data = {es, en, esN: clean(es), enN: clean(en), type: 'verb', forms: autoForms(es, en, state.cfg.forms), addedBy: state.user.name, addedById: state.user.id};
       if (area) data.area = area;
-      if (FB) { await ensureAuth(); await fs.setDoc(fs.doc(db, 'words', slug(clean(en))), {...data, createdAt: fs.serverTimestamp()}); }
-      else { const ex = JSON.parse(localStorage.vp_extra || '[]'); ex.push(data); localStorage.vp_extra = JSON.stringify(ex); }
-      await loadWords(); closeModal('mAdd'); toast('¡Palabra agregada! 🎉');
+      if (FB) {
+        await ensureAuth();
+        await fs.setDoc(fs.doc(db, 'words', slug(clean(en))), {...data, status: 'pending', createdAt: fs.serverTimestamp()});
+        closeModal('mAdd'); toast('¡Gracias! Tu palabra aparecerá cuando el profesor la apruebe.');
+      } else {
+        const ex = JSON.parse(localStorage.vp_extra || '[]'); ex.push(data); localStorage.vp_extra = JSON.stringify(ex);
+        await loadWords(); closeModal('mAdd'); toast('¡Palabra agregada! 🎉');
+      }
     } catch (e) { console.error(e); m.className = 'msg e'; m.textContent = 'No se pudo guardar (¿ya existe o no hay conexión?).'; }
   };
 }

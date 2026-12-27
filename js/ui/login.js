@@ -1,4 +1,4 @@
-import {$, norm, slug, toast, openModal, closeModal, esc} from '../core/utils.js';
+import {$, slug, toast, openModal, closeModal} from '../core/utils.js';
 import {state, DEV, clearT} from '../core/state.js';
 import {FB, db, fs, ensureAuth} from '../core/firebase.js';
 import {loadWords} from '../core/words.js';
@@ -6,7 +6,7 @@ import {refreshHeader} from '../core/points.js';
 import {CODE_RE, normCode, reserveCode, findCode} from '../core/codes.js';
 import {screen} from './screens.js';
 
-let pending = null, namesCache = null;
+let pending = null;
 
 // Crea el código de acceso del perfil y lo guarda en su documento. Si falla (por ejemplo, reglas sin publicar), devuelve '' y se reintenta en la próxima entrada.
 async function assignCode(ref, id, name) {
@@ -76,13 +76,6 @@ export function initLogin() {
   $('#btnCode').onclick = () => startWithCode($('#inCode').value);
   $('#inCode').addEventListener('keydown', e => { if (e.key === 'Enter') $('#btnCode').click(); });
   $('#devYes').onclick = () => { closeModal('mDev'); start(pending, true); };
-  $('#inName').addEventListener('input', async e => {
-    if (!FB || e.target.value.length < 2) return;
-    try {
-      if (!namesCache) { await ensureAuth(); const s = await fs.getDocs(fs.collection(db, 'names')); namesCache = s.docs.map(d => d.data().name); }
-      $('#dlNames').innerHTML = namesCache.filter(n => norm(n).includes(norm(e.target.value))).slice(0, 8).map(n => `<option value='${esc(n)}'>`).join('');
-    } catch (err) { console.warn(err); }
-  });
   $('#btnOut').onclick = () => { localStorage.removeItem('vp_user'); state.user = null; clearT(); refreshHeader(); screen('sLogin'); };
   const saved = localStorage.vp_user;
   if (saved) { try { const u = JSON.parse(saved); $('#inName').value = u.name; start(u.name, false); } catch (e) { console.warn(e); } }

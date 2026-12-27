@@ -1,7 +1,7 @@
 import {state} from './state.js';
 import {FB, db, fs, ensureAuth} from './firebase.js';
 
-// Rastreo de práctica. Guarda CONTADORES (no cada respuesta) en users/<id>.stats:
+// Rastreo de práctica. Guarda CONTADORES (no cada respuesta) en progress/<id>.stats (solo lo leen los profesores):
 //  g.<juego>: {n partidas, ok, t, p puntos} · t.<tiempo>: {ok, t} · m.<modo>: {ok, t} · c.<tiempo>_<modo>: {ok, t}
 //  k.<tema>: {ok, t} · s.<tema>: {y, n} (tips: lo entiendo / no lo entiendo) · d.d<AAAAMMDD>: {ok, t}
 // Los contadores se acumulan en memoria y se envían juntos al terminar cada partida (y al cerrar la página).
@@ -37,6 +37,17 @@ export function recordGame(game, ok, total, pts) {
   flush();
 }
 
+// Convierte las rutas con puntos (stats.t.present_simple.ok) en un objeto anidado con incrementos.
+const nest = (paths, snap) => {
+  const o = {};
+  paths.forEach(p => {
+    const k = p.split('.'); let c = o;
+    for (const x of k.slice(0, -1)) c = c[x] = c[x] || {};
+    c[k[k.length - 1]] = fs.increment(snap[p]);
+  });
+  return o;
+};
+
 let busy = false;
 export async function flush() {
   if (!FB || !state.user || busy) return;
@@ -47,9 +58,7 @@ export async function flush() {
   busy = true;
   try {
     await ensureAuth();
-    const patch = {lastSeen: fs.serverTimestamp()};
-    paths.forEach(p => { patch[p] = fs.increment(snap[p]); });
-    await fs.updateDoc(fs.doc(db, 'users', state.user.id), patch);
+    await fs.setDoc(fs.doc(db, 'progress', state.user.id), {...nest(paths, snap), lastSeen: fs.serverTimestamp()}, {merge: true});
   } catch (e) { console.warn(e); paths.forEach(p => bump(p, snap[p])); }
   busy = false;
 }

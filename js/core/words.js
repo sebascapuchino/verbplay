@@ -32,7 +32,7 @@ export async function loadWords() {
     try {
       await ensureAuth();
       const snap = await fs.getDocs(fs.collection(db, 'words'));
-      snap.forEach(d => { const w = d.data(); dbList.push({id: d.id, es: w.es, en: w.en, type: w.type || 'verb', area: w.area || undefined, forms: w.forms || {}, addedBy: w.addedBy, createdAt: w.createdAt}); });
+      snap.forEach(d => { const w = d.data(); if (w.status === 'pending') return; dbList.push({id: d.id, es: w.es, en: w.en, type: w.type || 'verb', area: w.area || undefined, forms: w.forms || {}, addedBy: w.addedBy, createdAt: w.createdAt}); });
       const c = await fs.getDoc(fs.doc(db, 'config', 'settings'));
       if (c.exists()) Object.assign(state.cfg, c.data());
     } catch (e) { console.warn(e); }

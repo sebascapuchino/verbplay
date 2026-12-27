@@ -1,31 +1,23 @@
-# Fase 13B: rendimiento privado
+# Privacidad del rendimiento (implementado)
 
-Este documento prepara el cambio; no modifica las reglas activas ni migra datos.
+Sustituye al borrador de la Fase 13B.
 
-## Permisos propuestos
+## Qué cambió
+- Las estadísticas de práctica ya no están en `users/<id>`. Ahora están en `progress/<id>`, que solo leen los profesores. Los jugadores solo pueden sumar contadores.
+- Las estadísticas antiguas se migran solas la primera vez que un profesor abre el panel en `/admin/` con las reglas nuevas publicadas: se copian a `progress` y se borran de `users`.
+- La colección `names` ya no se puede listar desde la app; se quitó la lista de sugerencias al escribir el nombre.
+- Los puntos de `users` solo pueden subir, y como máximo 1000 por escritura.
+- Las palabras que agregan los estudiantes quedan `pending` y no aparecen en los juegos hasta que el profesor las aprueba (panel > Palabras > «✔ Aprobar»).
+- Al eliminar un usuario desde el panel también se borran su `progress`, su nombre y su código de acceso.
 
-Dentro de `match /databases/{db}/documents`, reutilizar `signed()` e `isAdmin()`:
+## Orden para activarlo
+1. Subir el código y esperar a que se publique la web.
+2. Publicar `firestore.rules` en Firebase.
+3. Abrir `/admin/` una vez para que se haga la migración de estadísticas antiguas.
 
-```firestore
-match /studentAnalytics/{uid} {
-  allow get, list: if isAdmin();
-  allow create, update: if signed()
-    && request.auth.uid == uid
-    && request.auth.token.firebase.sign_in_provider == 'anonymous'
-    && request.resource.data.keys().hasOnly(['stats', 'updatedAt'])
-    && request.resource.data.stats is map
-    && request.resource.data.updatedAt == request.time;
-  allow delete: if isAdmin();
-}
-```
-
-El cliente usa el UID autenticado, nunca el nombre, para elegir el documento de escritura. Un jugador no puede leer los documentos de rendimiento, incluido el suyo, ni escribir en el de otra sesión. El profesor conserva su acceso por correo y contraseña. Los contadores enviados por el cliente orientan la práctica; no son calificaciones verificadas.
-
-## Activación y migración
-
-1. Separar el registro por nombre del rendimiento privado. Para unir un perfil con varios UID anónimos de forma fiable, usar una vinculación aprobada por el profesor o un código de recuperación validado en el servidor; el nombre y la confirmación visual no demuestran identidad. Sin vinculación, no fusionar historiales.
-2. Probar con dos jugadores anónimos y un profesor en el emulador: escritura propia permitida; escrituras ajenas, lecturas de rendimiento por jugadores y consulta global por jugadores denegadas; lectura y consulta por profesor permitidas. Verificar también que la entrada por nombre siga funcionando.
-3. Antes de activar la recogida nueva, respaldar los `stats` existentes de `users` y retirar esos campos de los documentos accesibles a jugadores. Conservar el histórico en almacenamiento de lectura exclusiva del profesor, marcado como histórico sin identidad verificada. No atribuirlo a un UID por coincidencia de nombre.
-4. En las reglas finales, quitar `stats` de los campos que un jugador puede modificar en `users` y prohibir su inclusión al crear perfiles. Verificar que ningún documento accesible por el flujo de bienvenida conserve estadísticas antes de dar el cambio por terminado.
-
-No publicar este fragmento como si fuera el archivo completo de reglas. El historial de entradas, juegos y rachas queda fuera hasta completar la integración y las pruebas de permisos.
+## Límites que siguen existiendo
+Los estudiantes entran sin contraseña (nombre o código), y no hay servidor propio. Por eso:
+- Cualquiera que conozca el nombre exacto de un estudiante puede abrir su perfil, que muestra nombre, código y puntos.
+- Un script podría escribir contadores falsos en `progress` de otra persona.
+- Los códigos tienen unas 10 000 combinaciones por pareja de iniciales y no hay límite de intentos.
+Cerrar esto del todo requiere Firebase App Check y/o Cloud Functions (plan Blaze), o cuentas con contraseña para los estudiantes.

@@ -13,18 +13,27 @@ service cloud.firestore {
             || exists(/databases/$(db)/documents/admins/$(request.auth.uid)));
     }
 
+    // Perfil básico: nombre, código, puntos y dispositivos. Las estadísticas de práctica ya NO viven aquí (ver progress).
+    // Los puntos solo pueden subir, y como máximo 1000 por escritura.
     match /users/{id} {
       allow get: if signed();
       allow list: if isAdmin();
       allow create: if signed() && request.resource.data.points == 0;
-      // El jugador solo puede cambiar estos campos (stats = contadores de práctica; code = código de acceso, que se fija una sola vez)
-      // y sus puntos solo pueden subir.
       allow update: if isAdmin() || (signed()
         && request.resource.data.diff(resource.data).affectedKeys()
-             .hasOnly(['points', 'sessions', 'lastSeen', 'devices', 'multiDevice', 'stats', 'code'])
+             .hasOnly(['points', 'sessions', 'lastSeen', 'devices', 'multiDevice', 'code'])
         && request.resource.data.points >= resource.data.points
+        && request.resource.data.points <= resource.data.points + 1000
         && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['code'])
             || !('code' in resource.data)));
+      allow delete: if isAdmin();
+    }
+
+    // Estadísticas de práctica por estudiante: los jugadores solo pueden sumar contadores; solo los profesores las leen.
+    match /progress/{id} {
+      allow get, list: if isAdmin();
+      allow create, update: if isAdmin() || (signed()
+        && request.resource.data.keys().hasOnly(['stats', 'lastSeen']));
       allow delete: if isAdmin();
     }
 
@@ -41,17 +50,23 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // Nombres: se puede consultar uno concreto, pero ya no listar todos (solo el admin).
     match /names/{id} {
-      allow read: if signed();
+      allow get: if signed();
+      allow list: if isAdmin();
       allow create: if signed();
       allow delete: if isAdmin();
     }
 
-    // Cualquiera puede crear una palabra nueva (no puede pisar una existente); solo el admin edita o borra.
+    // Las palabras nuevas de los estudiantes nacen como pendientes (status = pending) y el profesor las aprueba.
     match /words/{id} {
       allow read: if signed();
-      allow create: if signed() && request.resource.data.keys()
-        .hasOnly(['es', 'en', 'esN', 'enN', 'type', 'area', 'forms', 'addedBy', 'addedById', 'createdAt']);
+      allow create: if isAdmin() || (signed()
+        && request.resource.data.keys()
+             .hasOnly(['es', 'en', 'esN', 'enN', 'type', 'area', 'forms', 'addedBy', 'addedById', 'createdAt', 'status'])
+        && request.resource.data.status == 'pending'
+        && request.resource.data.es is string && request.resource.data.es.size() <= 60
+        && request.resource.data.en is string && request.resource.data.en.size() <= 60);
       allow update, delete: if isAdmin();
     }
 
